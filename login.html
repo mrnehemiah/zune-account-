@@ -630,6 +630,8 @@ async function checkExistingSession() {
 
     if (!data.session) return;
 
+    const { verifyOptionalMfa } = await import("./mfa-optional.js");
+    await verifyOptionalMfa(supabaseClient);
     const profile = await verifyAccountStatus(
       data.session.user.id
     );
@@ -702,6 +704,8 @@ loginForm.addEventListener("submit", async (event) => {
       );
     }
 
+    const { verifyOptionalMfa } = await import("./mfa-optional.js");
+    await verifyOptionalMfa(supabaseClient);
     const profile = await verifyAccountStatus(
       data.user.id
     );
