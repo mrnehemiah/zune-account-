@@ -201,6 +201,14 @@
       overflow-wrap: anywhere;
     }
 
+    .profile-info > .zune-id {
+      margin-top: 7px;
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
     .status {
       display: inline-flex;
       align-items: center;
@@ -561,7 +569,8 @@
 
           </div>
 
-          <p id="email">Loading...</p>\n          <p class="zune-id" id="zuneIdLine">ZUNE ID · Loading...</p>
+          <p id="email">Loading...</p>
+          <p class="zune-id" id="zuneIdLine">ZUNE ID · Loading...</p>
 
           <div class="status">
             <span>●</span>
@@ -654,7 +663,16 @@
             <span class="arrow">›</span>
           </a>
 
-          <a href="connected-services.html" class="menu-item">\n            <div class="menu-icon">🔗</div>\n            <div class="menu-text">\n              <h3>Connected Services</h3>\n              <p>Access all ZUNE platforms with your account</p>\n            </div>\n            <span class="arrow">›</span>\n          </a>\n\n          <a href="settings.html" class="menu-item">
+          <a href="connected-services.html" class="menu-item">
+            <div class="menu-icon">🔗</div>
+            <div class="menu-text">
+              <h3>Connected Services</h3>
+              <p>Access all ZUNE platforms with your account</p>
+            </div>
+            <span class="arrow">›</span>
+          </a>
+
+          <a href="settings.html" class="menu-item">
             <div class="menu-icon">⚙️</div>
             <div class="menu-text">
               <h3>Settings</h3>
@@ -801,7 +819,9 @@
 
         document.getElementById("fullName").textContent = name;
 
-        document.getElementById("email").textContent = email;\n        document.getElementById("zuneIdLine").textContent =\n          "ZUNE ID · " + zuneId;
+        document.getElementById("email").textContent = email;
+        document.getElementById("zuneIdLine").textContent =
+          "ZUNE ID · " + zuneId;
 
         document.getElementById("avatar").textContent =
           name.trim().charAt(0).toUpperCase() || "Z";
@@ -810,7 +830,8 @@
 
         document.getElementById("detailName").textContent = name;
 
-        document.getElementById("detailEmail").textContent = email;\n        document.getElementById("detailZuneId").textContent = zuneId;
+        document.getElementById("detailEmail").textContent = email;
+        document.getElementById("detailZuneId").textContent = zuneId;
 
         document.getElementById("detailPhone").textContent = phone;
 
