@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087b42"><title>Account Preferences | ZUNE</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--green:#087b42;--deep:#064e2c;--bg:#f4f8f5;--surface:#fff;--ink:#17372a;--muted:#718078;--line:#e3ece6;--soft:#eaf7ef;--shadow:0 14px 35px #0c432016}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;min-height:100vh}
+body.dark{--bg:#101a15;--surface:#19251e;--ink:#edf7f0;--muted:#a7b7ac;--line:#2b3b31;--soft:#22372a;--shadow:0 14px 35px #0004}
+header{height:68px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 max(18px,calc((100% - 900px)/2));position:sticky;top:0}
+header a{color:var(--green);font-size:26px;text-decoration:none}header strong{font-size:17px}
+main{max-width:900px;margin:32px auto;padding:0 17px 48px}
+.hero{padding:28px;border-radius:22px;color:#fff;background:radial-gradient(circle at 90% 15%,#ffffff25,transparent 30%),linear-gradient(120deg,var(--green),var(--deep));box-shadow:var(--shadow)}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:#d7f2df}.hero h1{font-size:clamp(25px,5vw,32px);margin:9px 0}.hero p{font-size:13px;line-height:1.7;color:#e2f3e7;margin:0;max-width:600px}
+.panel{margin-top:17px;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.panel h2{font-size:16px;margin:0 0 5px}.hint{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 18px}
+.field{margin:17px 0}.field label{display:block;font-size:13px;font-weight:800;margin-bottom:8px}
+.field select{width:100%;padding:14px 13px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:14px;outline:none}
+.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px #087b4218}
+.theme-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.theme-option{border:1px solid var(--line);border-radius:13px;padding:13px 9px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:center;font-size:12px;font-weight:800}
+.theme-option[aria-pressed=true]{border:2px solid var(--green);background:var(--soft);padding:12px 8px}
+.theme-icon{display:block;font-size:21px;margin-bottom:7px}
+.actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:22px}
+button.save{border:0;border-radius:12px;background:var(--green);color:white;padding:14px 20px;font-weight:800;font-size:13px;cursor:pointer}
+button.save:disabled{opacity:.6;cursor:wait}
+.status{font-size:12px;color:var(--muted);line-height:1.5}.status.error{color:#c43c35}.status.success{color:#15803d}
+.preview{padding:13px 15px;border-radius:12px;background:var(--soft);color:var(--ink);font-size:12px;line-height:1.6}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:11px}
+@media(max-width:520px){main{margin:20px auto}.hero{padding:23px 20px}.panel{padding:18px}.theme-options{gap:7px}.theme-option{padding:11px 5px}}
+</style>
+</head>
+<body>
+<header><a href="settings.html" aria-label="Back to settings">‹</a><strong id="pageTitle">Account Preferences</strong></header>
+<main>
+<section class="hero"><div class="eyebrow">ZUNE ACCOUNT</div><h1 id="heroTitle">Make ZUNE feel like yours.</h1><p id="heroText">Choose your preferred language, appearance and time zone. Your choices are saved to your ZUNE account and follow you when you sign in on another device.</p></section>
+<section class="panel">
+<h2 id="languageTitle">Language</h2><p class="hint" id="languageHint">Choose the language used by supported ZUNE account experiences and notifications.</p>
+<div class="field"><label for="language" id="languageLabel">Preferred language</label><select id="language"><option value="sw">Kiswahili</option><option value="en">English</option></select></div>
+</section>
+<section class="panel">
+<h2 id="appearanceTitle">Appearance</h2><p class="hint" id="appearanceHint">Choose how ZUNE Account looks on this device.</p>
+<div class="theme-options" role="group" aria-label="Theme">
+<button type="button" class="theme-option" data-theme="light" aria-pressed="true"><span class="theme-icon">☀️</span><span data-label="light">Light</span></button>
+<button type="button" class="theme-option" data-theme="dark" aria-pressed="false"><span class="theme-icon">🌙</span><span data-label="dark">Dark</span></button>
+<button type="button" class="theme-option" data-theme="system" aria-pressed="false"><span class="theme-icon">◐</span><span data-label="system">System</span></button>
+</div>
+</section>
+<section class="panel">
+<h2 id="timezoneTitle">Time zone</h2><p class="hint" id="timezoneHint">Dates and times in supported ZUNE account pages can use this time zone.</p>
+<div class="field"><label for="timezone" id="timezoneLabel">Your time zone</label><select id="timezone"></select></div>
+<div class="preview" id="timePreview" aria-live="polite">Current time preview will appear here.</div>
+</section>
+<section class="panel">
+<div class="actions"><button class="save" id="saveBtn" type="button">Save preferences</button><span class="status" id="status" role="status" aria-live="polite"></span></div>
+</section>
+</main>
+<footer>© <span id="year"></span> ZUNE Account</footer>
+<script>
+(function(){
+const SUPABASE_URL="https://rpkogiieegqgxqbzwxwo.supabase.co";
+const SUPABASE_KEY="sb_publishable_2TEqZv-NBM9n5knU46ngqA_wqO3V1uf";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+const copy={
+ en:{pageTitle:"Account Preferences",heroTitle:"Make ZUNE feel like yours.",heroText:"Choose your preferred language, appearance and time zone. Your choices are saved to your ZUNE account and follow you when you sign in on another device.",languageTitle:"Language",languageHint:"Choose the language used by supported ZUNE account experiences and notifications.",languageLabel:"Preferred language",appearanceTitle:"Appearance",appearanceHint:"Choose how ZUNE Account looks on this device.",timezoneTitle:"Time zone",timezoneHint:"Dates and times in supported ZUNE account pages can use this time zone.",timezoneLabel:"Your time zone",save:"Save preferences",saving:"Saving…",saved:"Preferences saved to your account.",load:"Loading your preferences…",failed:"Could not save preferences: ",light:"Light",dark:"Dark",system:"System",preview:"Current time: "},
+ sw:{pageTitle:"Mapendeleo ya Akaunti",heroTitle:"Ifanye ZUNE iwe yako.",heroText:"Chagua lugha, mwonekano na saa za eneo unazopendelea. Mapendeleo yako yanahifadhiwa kwenye akaunti yako ya ZUNE na yatafuata utakapoingia kwenye kifaa kingine.",languageTitle:"Lugha",languageHint:"Chagua lugha itakayotumiwa na sehemu za ZUNE Account zinazoiunga mkono pamoja na arifa.",languageLabel:"Lugha unayopendelea",appearanceTitle:"Mwonekano",appearanceHint:"Chagua jinsi ZUNE Account inavyoonekana kwenye kifaa hiki.",timezoneTitle:"Saa za eneo",timezoneHint:"Tarehe na muda kwenye kurasa za ZUNE zinazoiunga mkono zitatumia saa hizi.",timezoneLabel:"Saa za eneo lako",save:"Hifadhi mapendeleo",saving:"Inahifadhi…",saved:"Mapendeleo yamehifadhiwa kwenye akaunti yako.",load:"Inapakia mapendeleo…",failed:"Imeshindikana kuhifadhi: ",light:"Mwanga",dark:"Giza",system:"Mfumo",preview:"Saa ya sasa: "}
+};
+let user=null,privacy={};let theme="system";let language="sw";
+function applyTheme(value){theme=value;const dark=value==="dark"||(value==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.body.classList.toggle("dark",!!dark);document.querySelectorAll("[data-theme]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===value)));}
+function setLanguage(value){language=value;const t=copy[value]||copy.en;document.documentElement.lang=value;Object.keys(t).forEach(k=>{const el=$(k);if(el){if(k==="save")el.textContent=t[k];else el.textContent=t[k];}});document.querySelectorAll("[data-label]").forEach(el=>el.textContent=t[el.dataset.label]);$("language").value=value;updatePreview();}
+function zones(){const select=$("timezone");let list=["Africa/Dar_es_Salaam","Africa/Nairobi","Africa/Kampala","Africa/Johannesburg","Africa/Cairo","Europe/London","Europe/Paris","Asia/Dubai","Asia/Kolkata","Asia/Tokyo","America/New_York","America/Los_Angeles","UTC"];try{if(Intl.supportedValuesOf)list=Array.from(new Set([...list,...Intl.supportedValuesOf("timeZone")])).sort();}catch(e){}list.forEach(z=>{const o=document.createElement("option");o.value=z;o.textContent=z.replace(/_/g," ");select.appendChild(o);});}
+function updatePreview(){const zone=$("timezone").value||"Africa/Dar_es_Salaam";try{$("timePreview").textContent=(copy[language]||copy.en).preview+new Intl.DateTimeFormat(language==="sw"?"sw-TZ":"en-GB",{dateStyle:"full",timeStyle:"medium",timeZone:zone}).format(new Date())+" · "+zone;}catch(e){$("timePreview").textContent=zone;}}
+async function load(){const {data,error}=await db.auth.getUser();if(error||!data.user){location.replace("login.html");return;}user=data.user;
+const [p,l]=await Promise.all([db.from("privacy_preferences").select("preferences").eq("user_id",user.id).maybeSingle(),db.from("notification_user_locales").select("locale").eq("user_id",user.id).maybeSingle()]);
+if(p.error)throw p.error;if(l.error)throw l.error;privacy=p.data?.preferences||{};const saved=privacy.account_preferences||{};language=l.data?.locale||"sw";theme=saved.theme||"system";zones();$("timezone").value=saved.timezone||"Africa/Dar_es_Salaam";$("language").value=language;setLanguage(language);applyTheme(theme);updatePreview();$("status").textContent="";}
+$("language").addEventListener("change",e=>setLanguage(e.target.value));$("timezone").addEventListener("change",updatePreview);document.querySelectorAll("[data-theme]").forEach(b=>b.addEventListener("click",()=>applyTheme(b.dataset.theme)));
+$("saveBtn").addEventListener("click",async()=>{if(!user)return;const btn=$("saveBtn"),status=$("status");btn.disabled=true;btn.textContent=(copy[language]||copy.en).saving;status.className="status";status.textContent="";
+try{const next={...privacy,account_preferences:{...(privacy.account_preferences||{}),theme,timezone:$("timezone").value,updated_at:new Date().toISOString()}};
+const [p,l]=await Promise.all([db.from("privacy_preferences").upsert({user_id:user.id,preferences:next,updated_at:new Date().toISOString()},{onConflict:"user_id"}),db.from("notification_user_locales").upsert({user_id:user.id,locale:language,updated_at:new Date().toISOString()},{onConflict:"user_id"})]);
+if(p.error)throw p.error;if(l.error)throw l.error;privacy=next;status.className="status success";status.textContent=(copy[language]||copy.en).saved;
+}catch(err){status.className="status error";status.textContent=(copy[language]||copy.en).failed+(err.message||"Please try again.");}
+finally{btn.disabled=false;btn.textContent=(copy[language]||copy.en).save;}});
+$("year").textContent=new Date().getFullYear();$("status").textContent=copy.sw.load;load().catch(e=>{$("status").className="status error";$("status").textContent="Imeshindikana kupakia mapendeleo: "+(e.message||"");});
+})();
+</script>
+</body></html>
