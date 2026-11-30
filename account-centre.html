@@ -70,7 +70,8 @@ async function init(){
  const services=roles[role]||["Marketplace"];
  document.getElementById("permissionList").textContent="Role: "+role+". Available destinations: "+services.join(", ")+". Each destination must independently validate the session and permissions.";
  const ap=privacyPrefs.account_preferences||{};document.getElementById("theme").value=ap.theme||"system";document.getElementById("locale").value=locale;
- const a=JSON.parse(localStorage.getItem("zune_accessibility")||"{}");document.getElementById("fontSize").value=a.fontSize||"normal";document.getElementById("contrast").value=a.contrast||"normal";document.getElementById("reduceMotion").checked=!!a.reduceMotion;applyAccessibility(a);\n await Promise.all([loadTickets(),loadAddresses(),loadTrusted(),loadRewards()]);
+ const a=JSON.parse(localStorage.getItem("zune_accessibility")||"{}");document.getElementById("fontSize").value=a.fontSize||"normal";document.getElementById("contrast").value=a.contrast||"normal";document.getElementById("reduceMotion").checked=!!a.reduceMotion;applyAccessibility(a);
+ await Promise.all([loadTickets(),loadAddresses(),loadTrusted(),loadRewards()]);
 }
 
 async function loadTickets(){
