@@ -201,6 +201,14 @@
       overflow-wrap: anywhere;
     }
 
+    .profile-info > .zune-id {
+      margin-top: 7px;
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
     .status {
       display: inline-flex;
       align-items: center;
@@ -562,6 +570,7 @@
           </div>
 
           <p id="email">Loading...</p>
+          <p class="zune-id" id="zuneIdLine">ZUNE ID · Loading...</p>
 
           <div class="status">
             <span>●</span>
@@ -581,6 +590,11 @@
         <div class="detail-row">
           <span class="detail-label">Full Name</span>
           <span class="detail-value" id="detailName">—</span>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">ZUNE Account ID</span>
+          <span class="detail-value" id="detailZuneId">—</span>
         </div>
 
         <div class="detail-row">
@@ -650,6 +664,15 @@
             <div class="menu-text">
               <h3>Privacy</h3>
               <p>Manage your privacy settings</p>
+            </div>
+            <span class="arrow">›</span>
+          </a>
+
+          <a href="connected-services.html" class="menu-item">
+            <div class="menu-icon">🔗</div>
+            <div class="menu-text">
+              <h3>Connected Services</h3>
+              <p>Access all ZUNE platforms with your account</p>
             </div>
             <span class="arrow">›</span>
           </a>
@@ -763,6 +786,7 @@
             email,
             phone_number,
             role,
+            zune_id,
             is_verified,
             created_at
           `)
@@ -797,11 +821,15 @@
         const isVerified =
           profile?.is_verified === true;
 
+        const zuneId = profile?.zune_id || "Pending assignment";
+
         // PROFILE CARD
 
         document.getElementById("fullName").textContent = name;
 
         document.getElementById("email").textContent = email;
+        document.getElementById("zuneIdLine").textContent =
+          "ZUNE ID · " + zuneId;
 
         document.getElementById("avatar").textContent =
           name.trim().charAt(0).toUpperCase() || "Z";
@@ -811,6 +839,7 @@
         document.getElementById("detailName").textContent = name;
 
         document.getElementById("detailEmail").textContent = email;
+        document.getElementById("detailZuneId").textContent = zuneId;
 
         document.getElementById("detailPhone").textContent = phone;
 
