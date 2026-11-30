@@ -1,7 +1,5 @@
 
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-import { mountOptionalMfa } from "./mfa-optional.js";
-
 const SUPABASE_URL = "https://rpkogiieegqgxqbzwxwo.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_2TEqZv-NBM9n5knU46ngqA_wqO3V1uf";
 
@@ -37,7 +35,6 @@ async function initializeSecurity() {
   }
 
   currentUser = data.session.user;
-  await mountOptionalMfa(document.getElementById("accountMfaSettings"), supabase);
 }
 
 passwordForm.addEventListener("submit", async (event) => {
