@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087b42"><title>Communication Preferences | ZUNE Account</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--green:#087b42;--deep:#064e2c;--bg:#f4f8f5;--surface:#fff;--ink:#17372a;--muted:#718078;--line:#e3ece6;--soft:#eaf7ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}
+header{height:68px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 max(18px,calc((100% - 900px)/2));position:sticky;top:0}
+header a{color:var(--green);font-size:26px;text-decoration:none}header strong{font-size:17px}
+main{max-width:900px;margin:30px auto;padding:0 17px 48px}
+.hero{padding:27px;border-radius:22px;color:white;background:radial-gradient(circle at 90% 15%,#ffffff25,transparent 30%),linear-gradient(120deg,var(--green),var(--deep))}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:#d7f2df}.hero h1{font-size:clamp(25px,5vw,32px);margin:9px 0}.hero p{font-size:13px;line-height:1.7;color:#e2f3e7;margin:0;max-width:650px}
+.panel{margin-top:16px;padding:21px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.panel h2{font-size:16px;margin:0 0 5px}.hint{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 15px}
+.channel{display:flex;align-items:center;gap:13px;padding:15px 0;border-top:1px solid var(--line)}
+.channel:first-of-type{border-top:0}.channel-icon{width:42px;height:42px;display:grid;place-items:center;background:var(--soft);border-radius:13px;font-size:20px;flex:none}
+.channel-info{flex:1;min-width:0}.channel-info strong{display:block;font-size:13px}.channel-info span{display:block;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}
+.switch{position:relative;width:48px;height:28px;flex:none}.switch input{position:absolute;opacity:0;width:1px;height:1px}.track{position:absolute;inset:0;border-radius:30px;background:#c6d1ca;transition:.2s;cursor:pointer}.track:after{content:"";position:absolute;width:20px;height:20px;top:4px;left:4px;background:white;border-radius:50%;transition:.2s;box-shadow:0 1px 3px #0003}.switch input:checked+.track{background:var(--green)}.switch input:checked+.track:after{transform:translateX(20px)}.switch input:focus-visible+.track{outline:3px solid #087b4240;outline-offset:3px}
+.badge{font-size:9px;font-weight:800;border-radius:999px;background:#eaf7ef;color:#087b42;padding:5px 8px}
+.category{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}.category input{accent-color:var(--green);width:18px;height:18px;margin:1px 0 0}.category strong{font-size:13px;display:block}.category span{font-size:11px;line-height:1.5;color:var(--muted);display:block;margin-top:4px}
+.info{padding:13px 15px;background:var(--soft);border-radius:12px;color:var(--ink);font-size:11px;line-height:1.6;margin-top:14px}
+.actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:18px}button.save{border:0;border-radius:12px;background:var(--green);color:white;padding:14px 20px;font-weight:800;font-size:13px;cursor:pointer}button.save:disabled{opacity:.6;cursor:wait}.status{font-size:12px;color:var(--muted);line-height:1.5}.status.error{color:#c43c35}.status.success{color:#15803d}
+@media(max-width:520px){main{margin:20px auto}.hero{padding:23px 20px}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<header><a href="settings.html" aria-label="Back to settings">‹</a><strong id="headerTitle">Communication Preferences</strong></header>
+<main>
+<section class="hero"><div class="eyebrow">ZUNE ACCOUNT</div><h1 id="heroTitle">Stay informed. Your way.</h1><p id="heroText">Chagua njia unazopendelea kupokea taarifa kutoka ZUNE. Mipangilio yako itahifadhiwa kwenye akaunti yako.</p></section>
+<section class="panel">
+<h2 id="channelsTitle">Delivery channels</h2><p class="hint" id="channelsHint">Washa au zima njia za kawaida za mawasiliano.</p>
+<div class="channel"><div class="channel-icon">✉️</div><div class="channel-info"><strong>Email</strong><span id="emailHint">Taarifa na masasisho kupitia barua pepe.</span></div><label class="switch"><input id="email" type="checkbox"><span class="track"></span></label></div>
+<div class="channel"><div class="channel-icon">💬</div><div class="channel-info"><strong>SMS</strong><span id="smsHint">Gateway ya SMS bado haijaunganishwa; unaweza kuhifadhi chaguo lako kwa maandalizi ya baadaye.</span></div><label class="switch"><input id="sms" type="checkbox"><span class="track"></span></label></div>
+<div class="channel"><div class="channel-icon">🔔</div><div class="channel-info"><strong>Push notifications</strong><span id="pushHint">Arifa kwenye kifaa chako pale huduma ya push inapoungwa mkono.</span></div><label class="switch"><input id="push" type="checkbox"><span class="track"></span></label></div>
+<div class="channel"><div class="channel-icon">📥</div><div class="channel-info"><strong>In-app</strong><span id="appHint">Arifa zinazoonekana ndani ya huduma za ZUNE.</span></div><label class="switch"><input id="in_app" type="checkbox"><span class="track"></span></label></div>
+<div class="info" id="pushStatus">Push permission status: checking…</div><div class="info" id="deliveryNote">Muhimu: ukurasa huu huhifadhi mapendeleo yako. Notification engine bado inahitaji kuunganishwa na mipangilio hii ili iheshimu chaguo kwa kila njia. SMS gateway haijaunganishwa kwa sasa. Arifa muhimu za usalama zinaweza kuendelea kutumwa.</div>
+</section>
+<section class="panel">
+<h2 id="topicsTitle">What would you like to hear about?</h2><p class="hint" id="topicsHint">Chagua aina za taarifa za hiari. Arifa muhimu za usalama na uthibitishaji wa akaunti zitaendelea kutumwa pale inapohitajika.</p>
+<label class="category"><input id="orders" type="checkbox"><span><strong id="ordersTitle">Orders & delivery</strong><span id="ordersHint">Mabadiliko ya oda, usafirishaji na uwasilishaji.</span></span></label>
+<label class="category"><input id="wallet" type="checkbox"><span><strong id="walletTitle">Wallet & payments</strong><span id="walletHint">Malipo, miamala na taarifa za wallet.</span></span></label>
+<label class="category"><input id="product_updates" type="checkbox"><span><strong id="updatesTitle">Product & service updates</strong><span id="updatesHint">Habari za huduma na maboresho ya ZUNE.</span></span></label>
+<label class="category"><input id="marketing" type="checkbox"><span><strong id="marketingTitle">Offers & promotions</strong><span id="marketingHint">Matangazo, ofa na kampeni za hiari.</span></span></label>
+<div class="info" id="essentialInfo">Security alerts, sign-in verification, and critical account notices cannot be disabled here.</div>
+</section>
+<section class="panel"><div class="actions"><button class="save" id="saveBtn" type="button">Save preferences</button><span class="status" id="status" role="status" aria-live="polite"></span></div></section>
+</main>
+<script>
+(function(){
+const URL="https://rpkogiieegqgxqbzwxwo.supabase.co",KEY="sb_publishable_2TEqZv-NBM9n5knU46ngqA_wqO3V1uf";
+const db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);let user=null,allPrefs={};let locale="sw";
+const ids=["email","sms","push","in_app","orders","wallet","product_updates","marketing"];
+const defaults={channels:{email:true,sms:true,push:false,in_app:true},topics:{orders:true,wallet:true,product_updates:true,marketing:false}};
+const words={
+sw:{headerTitle:"Mapendeleo ya Mawasiliano",heroTitle:"Pokea taarifa kwa namna unayopendelea.",heroText:"Chagua njia unazopendelea kupokea taarifa kutoka ZUNE. Mapendeleo yako yatahifadhiwa kwenye akaunti yako.",channelsTitle:"Njia za kupokea taarifa",channelsHint:"Washa au zima njia za kawaida za mawasiliano.",emailHint:"Taarifa na masasisho kupitia barua pepe.",smsHint:"SMS gateway is not connected yet. Your choice is saved for a future integration.",pushHint:"Arifa kwenye kifaa chako pale huduma ya push inapoungwa mkono.",appHint:"Arifa zinazoonekana ndani ya huduma za ZUNE.",topicsTitle:"Ungependa kupokea taarifa kuhusu nini?",topicsHint:"Chagua aina za taarifa za hiari. Arifa muhimu za usalama na uthibitishaji wa akaunti zitaendelea kutumwa pale inapohitajika.",ordersTitle:"Oda na usafirishaji",ordersHint:"Mabadiliko ya oda, usafirishaji na uwasilishaji.",walletTitle:"Wallet na malipo",walletHint:"Malipo, miamala na taarifa za wallet.",updatesTitle:"Habari za bidhaa na huduma",updatesHint:"Habari za huduma na maboresho ya ZUNE.",marketingTitle:"Ofa na matangazo",marketingHint:"Matangazo, ofa na kampeni za hiari.",essentialInfo:"Arifa za usalama, uthibitishaji wa kuingia na taarifa muhimu za akaunti haziwezi kuzimwa hapa.",save:"Hifadhi mapendeleo",saving:"Inahifadhi…",saved:"Mapendeleo yamehifadhiwa.",failed:"Imeshindikana kuhifadhi: ",pushGranted:"Ruhusa ya push imeruhusiwa kwenye browser hii.",pushDenied:"Ruhusa ya push imekataliwa kwenye browser hii.",pushDefault:"Ruhusa ya push bado haijaombwa kwenye browser hii.",pushUnsupported:"Browser hii haitoi Web Push API.",pushNoPermission:"Ruhusa ya push haipatikani kwenye browser hii.",deliveryNote:"Muhimu: ukurasa huu huhifadhi mapendeleo yako. Notification engine bado inahitaji kuunganishwa na mipangilio hii ili iheshimu chaguo kwa kila njia. SMS gateway haijaunganishwa kwa sasa. Arifa muhimu za usalama zinaweza kuendelea kutumwa."},
+en:{headerTitle:"Communication Preferences",heroTitle:"Stay informed, your way.",heroText:"Choose how you want to hear from ZUNE. Your preferences are saved to your account.",channelsTitle:"Delivery channels",channelsHint:"Turn regular communication channels on or off.",emailHint:"Updates and information by email.",smsHint:"SMS gateway is not connected yet. Your choice is saved for a future integration.",pushHint:"Device notifications where ZUNE push delivery is supported.",appHint:"Notifications shown inside ZUNE services.",topicsTitle:"What would you like to hear about?",topicsHint:"Choose optional notification topics. Essential security and account verification notices may still be sent when needed.",ordersTitle:"Orders & delivery",ordersHint:"Order changes, shipping and delivery updates.",walletTitle:"Wallet & payments",walletHint:"Payment, transaction and wallet updates.",updatesTitle:"Product & service updates",updatesHint:"News about ZUNE services and improvements.",marketingTitle:"Offers & promotions",marketingHint:"Optional offers, campaigns and promotional messages.",essentialInfo:"Security alerts, sign-in verification, and critical account notices cannot be disabled here.",save:"Save preferences",saving:"Saving…",saved:"Your preferences have been saved.",failed:"Unable to save preferences: ",pushGranted:"Push permission is granted in this browser.",pushDenied:"Push permission is denied in this browser.",pushDefault:"Push permission has not been requested in this browser.",pushUnsupported:"This browser does not expose the Web Push API.",pushNoPermission:"Push permission is not available in this browser.",deliveryNote:"Important: this page saves your preferences. The notification engine still needs to be connected to these settings so delivery respects each choice. The SMS gateway is not connected yet. Essential security notices may still be sent."}
+};
+function translate(){const t=words[locale]||words.en;Object.keys(t).forEach(k=>{if($(k))$(k).textContent=t[k];});document.documentElement.lang=locale;}
+function pushPermission(){const t=words[locale]||words.en;if(!("Notification" in window))$("pushStatus").textContent=t.pushUnsupported;else if(Notification.permission==="granted")$("pushStatus").textContent=t.pushGranted;else if(Notification.permission==="denied")$("pushStatus").textContent=t.pushDenied;else $("pushStatus").textContent=t.pushDefault;}
+function fill(p){const c={...defaults.channels,...(p.channels||{})},topics={...defaults.topics,...(p.topics||{})};Object.keys(c).forEach(k=>{if($(k))$(k).checked=!!c[k];});Object.keys(topics).forEach(k=>{if($(k))$(k).checked=!!topics[k];});}
+async function load(){const {data,error}=await db.auth.getUser();if(error||!data.user){location.replace("login.html");return;}user=data.user;
+const [p,l]=await Promise.all([db.from("privacy_preferences").select("preferences").eq("user_id",user.id).maybeSingle(),db.from("notification_user_locales").select("locale").eq("user_id",user.id).maybeSingle()]);
+if(p.error)throw p.error;if(l.error)throw l.error;allPrefs=p.data?.preferences||{};locale=l.data?.locale||"sw";translate();fill(allPrefs.account_notifications||{});pushPermission();}
+$("saveBtn").addEventListener("click",async()=>{if(!user)return;const btn=$("saveBtn"),status=$("status"),t=words[locale]||words.en;btn.disabled=true;btn.textContent=t.saving;status.textContent="";status.className="status";
+try{const current=allPrefs.account_notifications||{};const next={channels:{...defaults.channels,...(current.channels||{})},topics:{...defaults.topics,...(current.topics||{})},updated_at:new Date().toISOString()};
+["email","sms","push","in_app"].forEach(k=>next.channels[k]=$(k).checked);["orders","wallet","product_updates","marketing"].forEach(k=>next.topics[k]=$(k).checked);
+const merged={...allPrefs,account_notifications:next};const {error}=await db.from("privacy_preferences").upsert({user_id:user.id,preferences:merged,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(error)throw error;allPrefs=merged;status.className="status success";status.textContent=t.saved;
+}catch(e){status.className="status error";status.textContent=t.failed+(e.message||"");}
+finally{btn.disabled=false;btn.textContent=(words[locale]||words.en).save;}});
+$("year")&&($("year").textContent=new Date().getFullYear());
+db.auth.getUser().then(({data})=>{if(data.user)db.from("notification_user_locales").select("locale").eq("user_id",data.user.id).maybeSingle().then(({data:r})=>{if(r?.locale){locale=r.locale;translate();pushPermission();}});});
+load().catch(e=>{$("status").className="status error";$("status").textContent="Imeshindikana kupakia mapendeleo: "+(e.message||"");});
+})();
+</script>
+</body></html>
