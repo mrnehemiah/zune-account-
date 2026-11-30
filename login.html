@@ -674,7 +674,8 @@ loginForm.addEventListener("submit", async (event) => {
   }
 
   loginButton.disabled = true;
-  loginButton.textContent = "Signing in...";
+  loginButton.setAttribute("aria-busy", "true");
+  loginButton.textContent = "Signing you in…";
 
   try {
 
@@ -707,6 +708,7 @@ loginForm.addEventListener("submit", async (event) => {
     );
 
     loginButton.disabled = false;
+    loginButton.removeAttribute("aria-busy");
     loginButton.textContent = "Sign In to ZUNE";
 
   }
