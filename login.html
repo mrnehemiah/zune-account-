@@ -346,10 +346,10 @@ a {
   }
 }
 </style>
-  <link rel="stylesheet" href="auth-modern.css?v=20261130-modern-auth-1">
+  <link rel="stylesheet" href="auth-modern.css?v=20261130-login-motion-1">
 </head>
 
-<body>
+<body class="login-page">
 
 <header class="header">
   <a href="index.html" class="brand">
@@ -593,6 +593,7 @@ function showDestinationChoices(profile, user) {
 
   loginSection.style.display = "none";
   choicePanel.style.display = "block";
+  choicePanel.classList.add("is-entering");
 
   const name =
     profile?.full_name ||
@@ -673,7 +674,8 @@ loginForm.addEventListener("submit", async (event) => {
   }
 
   loginButton.disabled = true;
-  loginButton.textContent = "Signing in...";
+  loginButton.setAttribute("aria-busy", "true");
+  loginButton.textContent = "Signing you in…";
 
   try {
 
@@ -706,6 +708,7 @@ loginForm.addEventListener("submit", async (event) => {
     );
 
     loginButton.disabled = false;
+    loginButton.removeAttribute("aria-busy");
     loginButton.textContent = "Sign In to ZUNE";
 
   }
