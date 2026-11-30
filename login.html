@@ -346,10 +346,10 @@ a {
   }
 }
 </style>
-  <link rel="stylesheet" href="auth-modern.css?v=20261130-modern-auth-1">
+  <link rel="stylesheet" href="auth-modern.css?v=20261130-login-motion-1">
 </head>
 
-<body>
+<body class="login-page">
 
 <header class="header">
   <a href="index.html" class="brand">
@@ -593,6 +593,7 @@ function showDestinationChoices(profile, user) {
 
   loginSection.style.display = "none";
   choicePanel.style.display = "block";
+  choicePanel.classList.add("is-entering");
 
   const name =
     profile?.full_name ||
