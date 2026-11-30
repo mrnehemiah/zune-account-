@@ -85,3 +85,56 @@ body{
  .phone-row select{width:108px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Login motion system */
+@keyframes zuneFadeUp{
+ from{opacity:0;transform:translate3d(0,22px,0) scale(.985)}
+ to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes zuneFadeIn{
+ from{opacity:0;transform:translateY(-8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes zuneIconPop{
+ 0%{opacity:0;transform:scale(.78) rotate(-8deg)}
+ 70%{transform:scale(1.06) rotate(2deg)}
+ 100%{opacity:1;transform:scale(1) rotate(0)}
+}
+@keyframes zuneSoftPulse{
+ 0%,100%{box-shadow:0 0 0 0 rgba(21,150,83,0)}
+ 50%{box-shadow:0 0 0 5px rgba(21,150,83,.07)}
+}
+.login-page .header{animation:zuneFadeIn .55s ease-out both}
+.login-page .container{animation:zuneFadeUp .72s cubic-bezier(.2,.75,.25,1) .08s both}
+.login-page .top-icon{animation:zuneIconPop .65s cubic-bezier(.2,.8,.25,1) .28s both}
+.login-page .heading{animation:zuneFadeUp .55s ease-out .22s both}
+.login-page #loginForm .form-group{animation:zuneFadeUp .48s ease-out both}
+.login-page #loginForm .form-group:nth-child(1){animation-delay:.30s}
+.login-page #loginForm .form-group:nth-child(2){animation-delay:.39s}
+.login-page .forgot{animation:zuneFadeUp .45s ease-out .46s both}
+.login-page #loginButton{animation:zuneFadeUp .45s ease-out .52s both}
+.login-page .footer{animation:zuneFadeIn .6s ease-out .45s both}
+.login-page .form-group input{transition:border-color .22s ease,box-shadow .22s ease,background .22s ease,transform .22s ease}
+.login-page .form-group input:focus{transform:translateY(-1px)}
+.login-page .toggle-password,.login-page .forgot a,.login-page .footer a{transition:color .2s ease,opacity .2s ease}
+.login-page .forgot a:hover,.login-page .footer a:hover{color:#064d2b;opacity:.78}
+.login-page .submit-btn,.login-page .choice-btn{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+.login-page .submit-btn:active,.login-page .choice-btn:active{transform:translateY(1px) scale(.99)}
+.login-page .message{animation:zuneFadeUp .28s ease-out both}
+.login-page .choice-panel.is-entering{animation:zuneFadeUp .5s cubic-bezier(.2,.75,.25,1) both}
+.login-page .choice-panel.is-entering .choice-card{animation:zuneFadeUp .45s ease-out both}
+.login-page .choice-panel.is-entering .choice-card:nth-of-type(2){animation-delay:.09s}
+.login-page .choice-panel.is-entering .logout-btn{animation:zuneFadeIn .4s ease-out .18s both}
+.login-page .container.is-switching{animation:zuneFadeUp .35s ease-out both}
+@media(prefers-reduced-motion:reduce){
+ .login-page .header,.login-page .container,.login-page .top-icon,
+ .login-page .heading,.login-page #loginForm .form-group,
+ .login-page .forgot,.login-page #loginButton,.login-page .footer,
+ .login-page .message,.login-page .choice-panel.is-entering,
+ .login-page .choice-panel.is-entering .choice-card,
+ .login-page .choice-panel.is-entering .logout-btn{animation:none!important}
+ .login-page .form-group input,.login-page .toggle-password,
+ .login-page .forgot a,.login-page .footer a,.login-page .submit-btn,
+ .login-page .choice-btn{transition:none!important}
+}
