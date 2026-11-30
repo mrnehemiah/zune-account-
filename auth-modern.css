@@ -138,3 +138,65 @@ body{
  .login-page .forgot a,.login-page .footer a,.login-page .submit-btn,
  .login-page .choice-btn{transition:none!important}
 }
+
+/* Premium login atmosphere and interaction states */
+@keyframes zuneAmbientDrift{
+  0%,100%{transform:translate3d(-2%,0,0) scale(1)}
+  50%{transform:translate3d(2%,1.5%,0) scale(1.06)}
+}
+@keyframes zuneLogoReveal{
+  from{opacity:0;transform:scale(.82)}
+  to{opacity:1;transform:scale(1)}
+}
+@keyframes zuneButtonSpinner{
+  to{transform:rotate(360deg)}
+}
+.login-page{
+  position:relative;
+  overflow-x:hidden;
+  isolation:isolate;
+}
+.login-page::before{
+  content:"";
+  position:fixed;
+  z-index:-1;
+  inset:-18%;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 18% 28%,rgba(21,150,83,.13),transparent 34%),
+    radial-gradient(ellipse at 78% 68%,rgba(73,181,119,.10),transparent 36%),
+    linear-gradient(125deg,rgba(255,255,255,.12),rgba(221,244,229,.2));
+  animation:zuneAmbientDrift 18s ease-in-out infinite;
+}
+.login-page .brand .logo{
+  animation:zuneLogoReveal .85s cubic-bezier(.2,.75,.25,1) .18s both;
+}
+.login-page #loginButton[aria-busy="true"]{
+  cursor:wait;
+  opacity:1;
+  filter:saturate(.92);
+}
+.login-page #loginButton[aria-busy="true"]::before{
+  content:"";
+  width:16px;
+  height:16px;
+  flex:0 0 16px;
+  margin-right:11px;
+  border:2px solid rgba(255,255,255,.38);
+  border-top-color:#fff;
+  border-radius:50%;
+  animation:zuneButtonSpinner .85s linear infinite;
+}
+.login-page #loginButton:focus-visible,
+.login-page .toggle-password:focus-visible,
+.login-page a:focus-visible,
+.login-page .choice-btn:focus-visible{
+  outline:3px solid rgba(21,150,83,.28);
+  outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  .login-page::before,.login-page .brand .logo,
+  .login-page #loginButton[aria-busy="true"]::before{
+    animation:none!important;
+  }
+}
