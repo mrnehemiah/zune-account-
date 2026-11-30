@@ -478,6 +478,13 @@ a {
 
     </div>
 
+    <div id="adminDestinations" style="display:none;margin-top:18px;gap:12px;flex-direction:column">
+      <div style="font-size:11px;font-weight:850;letter-spacing:1px;color:#087b42">ZUNE ADMIN · ALL SYSTEMS</div>
+      <a class="choice-btn secondary" href="https://mrnehemiah.github.io/zuneacts/">OPEN SELLER PORTAL · ADMIN VIEW →</a>
+      <a class="choice-btn secondary" href="https://mrnehemiah.github.io/Zune-delivery-/login.html">OPEN ZUNE DELIVERY · ADMIN VIEW →</a>
+      <a class="choice-btn" href="https://mrnehemiah.github.io/admin/">OPEN ZUNE ADMIN CONTROL CENTER →</a>
+    </div>
+
     <button type="button" class="logout-btn" id="logoutButton">
       Sign out of ZUNE Account
     </button>
@@ -556,7 +563,7 @@ async function verifyAccountStatus(userId) {
 
   const { data: profile, error } = await supabaseClient
     .from("profiles")
-    .select("id, full_name, account_status")
+    .select("id, full_name, account_status, role")
     .eq("id", userId)
     .single();
 
@@ -604,6 +611,9 @@ function showDestinationChoices(profile, user) {
   welcomeText.textContent = name
     ? "Welcome, " + name + ". Your ZUNE Account is ready. Choose where you want to go."
     : "Your ZUNE Account is ready. Choose where you want to go.";
+
+  const adminDestinations = document.getElementById("adminDestinations");
+  if (adminDestinations) adminDestinations.style.display = profile?.role === "admin" ? "flex" : "none";
 
   document.getElementById("topIcon").textContent = "✓";
 }
