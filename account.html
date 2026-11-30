@@ -593,6 +593,11 @@
         </div>
 
         <div class="detail-row">
+          <span class="detail-label">ZUNE Account ID</span>
+          <span class="detail-value" id="detailZuneId">—</span>
+        </div>
+
+        <div class="detail-row">
           <span class="detail-label">Email Address</span>
           <span class="detail-value" id="detailEmail">—</span>
         </div>
@@ -781,6 +786,7 @@
             email,
             phone_number,
             role,
+            zune_id,
             is_verified,
             created_at
           `)
@@ -814,6 +820,8 @@
 
         const isVerified =
           profile?.is_verified === true;
+
+        const zuneId = profile?.zune_id || "Pending assignment";
 
         // PROFILE CARD
 
