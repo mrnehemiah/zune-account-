@@ -22,6 +22,8 @@ main{max-width:1120px;margin:30px auto;padding:0 18px 60px}.hero{position:relati
 .id-card-face:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.42;background:repeating-linear-gradient(135deg,transparent 0 28px,#0b80520a 29px 30px),radial-gradient(circle at 100% 100%,#c6a66a22,transparent 35%);z-index:0}
 .id-card-face>*{position:relative;z-index:1}
 .id-card-back{transform:rotateY(180deg);background:linear-gradient(145deg,#fff 0%,#fbfdfb 70%,#edf6f0 100%)}
+.id-card-front{display:flex;flex-direction:column}
+.id-card-back{display:flex;flex-direction:column}
 .id-card-head,.id-card-back-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .id-brand{display:flex;align-items:center;gap:8px;min-width:0}
 .id-brand-mark{width:clamp(27px,5.3%,38px);aspect-ratio:1;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,#0b8759,#075334);color:#fff;font-size:clamp(14px,2vw,19px);font-weight:950;box-shadow:0 3px 9px #075b3b25}
@@ -45,7 +47,7 @@ main{max-width:1120px;margin:30px auto;padding:0 18px 60px}.hero{position:relati
 .id-detail strong{display:block;margin-top:3px;font-size:clamp(7px,1.2vw,10px);line-height:1.15;color:#1c4933;overflow-wrap:anywhere}
 .id-card-front-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:6px;border-top:1px solid #e7eee9;color:#839288;font-size:clamp(5px,.75vw,7px);letter-spacing:1px;font-weight:900}
 .id-card-front-foot b{color:#a58a59;letter-spacing:1.4px}
-.id-card-back-layout{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(10px,2.5%,18px);height:calc(100% - 36px);padding-top:clamp(10px,2.2%,16px)}
+.id-card-back-layout{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(10px,2.5%,18px);flex:1;min-height:0;height:auto;padding-top:clamp(10px,2.2%,16px)}
 .id-back-copy{min-width:0;display:flex;flex-direction:column}
 .id-back-copy h3{font-size:clamp(10px,1.7vw,14px);letter-spacing:1px;color:#17452e;margin:0 0 5px}
 .id-back-copy>p{font-size:clamp(7px,1vw,9px);line-height:1.4;color:#6d8175;margin:0 0 8px}
