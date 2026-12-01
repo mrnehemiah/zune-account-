@@ -1,0 +1,253 @@
+/* ZUNE ACCOUNT — modern authentication experience */
+:root{
+ --green:#087b42;--dark:#064d2b;--light:#eaf7ef;--text:#14251b;
+ --muted:#738178;--border:#e3ece6;--white:#fff;
+ --shadow:0 28px 90px rgba(7,55,31,.13);
+}
+html{min-height:100%;background:#f4f8f5}
+body{
+ min-height:100vh!important;color:var(--text)!important;
+ font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(22,163,94,.13),transparent 32%),
+  radial-gradient(ellipse at 92% 88%,rgba(233,185,73,.12),transparent 30%),
+  linear-gradient(135deg,#f7faf8 0%,#edf5ef 100%)!important;
+}
+.header{
+ height:76px!important;min-height:76px!important;padding:0 clamp(18px,6vw,88px)!important;
+ background:rgba(255,255,255,.84)!important;backdrop-filter:blur(18px);
+ border-bottom:1px solid rgba(221,234,225,.85)!important;
+}
+.brand{font-size:21px!important;letter-spacing:.3px!important;font-weight:850!important}
+.logo{border-radius:14px!important;border:0!important;background:linear-gradient(145deg,#159653,#064d2b)!important;box-shadow:0 8px 22px rgba(8,123,66,.2)}
+.header-link{padding:11px 17px;border:1px solid #d9e9de;border-radius:12px;background:#fff}
+.main{
+ min-height:calc(100vh - 130px)!important;padding:42px 18px 55px!important;
+ position:relative;isolation:isolate;
+}
+.container,.signup-container{
+ max-width:480px!important;padding:clamp(25px,5vw,42px)!important;
+ border:1px solid rgba(255,255,255,.9)!important;border-radius:26px!important;
+ background:rgba(255,255,255,.94)!important;box-shadow:var(--shadow)!important;
+ backdrop-filter:blur(16px);
+}
+.top-icon,.icon-box{
+ width:66px!important;height:66px!important;border-radius:20px!important;
+ background:linear-gradient(145deg,#e5f7eb,#f4fbf6)!important;
+ color:#087b42!important;box-shadow:inset 0 0 0 1px #d9eee0;
+}
+.heading{margin-bottom:30px!important}
+.heading h1{font-size:clamp(25px,5vw,32px)!important;letter-spacing:-.8px;font-weight:850!important;color:#10291c}
+.heading p{font-size:14px!important;line-height:1.75!important;color:#718078!important}
+.form-group{margin-bottom:19px!important}
+.form-group label,label{font-size:12px!important;font-weight:750!important;color:#34483a!important;letter-spacing:.15px}
+.form-group input,input,select{
+ height:52px;border:1px solid #dfe9e2!important;border-radius:13px!important;
+ background:#fbfdfb!important;color:#17251d!important;font-size:14px!important;
+ transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.form-group input{padding:0 15px!important}
+.form-group input:focus,input:focus,select:focus{
+ border-color:#159653!important;background:#fff!important;outline:none!important;
+ box-shadow:0 0 0 4px rgba(8,123,66,.09)!important;
+}
+.password-wrap input{padding-right:78px!important}
+.toggle-password{color:#087b42!important;font-size:12px!important}
+.forgot{margin-top:-5px!important;margin-bottom:22px!important}
+.submit-btn,.choice-btn,button.submit-btn{
+ min-height:53px!important;border-radius:13px!important;
+ background:linear-gradient(120deg,#159653,#087b42 65%,#066137)!important;
+ box-shadow:0 9px 22px rgba(8,123,66,.19);font-weight:800!important;
+ letter-spacing:.1px;transition:transform .2s,box-shadow .2s,filter .2s;
+}
+.submit-btn:hover,.choice-btn:hover{filter:brightness(1.04);transform:translateY(-1px);box-shadow:0 13px 28px rgba(8,123,66,.23)}
+.submit-btn:disabled{transform:none;box-shadow:none}
+.message{border-radius:13px!important;padding:14px!important}
+.message.error{background:#fff2f1!important;border:1px solid #ffded9;color:#a52b22!important}
+.message.success{background:#eef9f1!important;border:1px solid #d4efdc;color:#17633a!important}
+.policy{align-items:flex-start!important;gap:11px!important}
+.policy input{width:16px!important;height:16px!important;accent-color:#087b42}
+.bottom-text{line-height:1.8!important}
+.bottom-text a,.header-link{font-weight:800!important}
+.footer{padding:22px!important;color:#87948b!important}
+.choice-card{border:1px solid #e3ece6!important;border-radius:17px!important;padding:20px!important}
+.choice-card:hover{border-color:#b9ddc5!important;box-shadow:0 10px 28px rgba(7,55,31,.06)}
+@media(min-width:900px){
+ .main:before{content:"ONE IDENTITY. ALL ZUNE.";position:absolute;z-index:-1;left:7%;top:14%;font-size:clamp(36px,5vw,68px);font-weight:900;letter-spacing:-3px;line-height:1.02;color:rgba(8,123,66,.055);max-width:360px;pointer-events:none}
+ .container,.signup-container{position:relative}
+}
+@media(max-width:520px){
+ .header{height:66px!important;min-height:66px!important}
+ .main{min-height:calc(100vh - 110px)!important;padding:25px 14px 36px!important}
+ .container,.signup-container{padding:27px 21px!important;border-radius:22px!important}
+ .heading h1{font-size:26px!important}
+ .phone-row{gap:8px!important}
+ .phone-row select{width:108px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Login motion system */
+@keyframes zuneFadeUp{
+ from{opacity:0;transform:translate3d(0,22px,0) scale(.985)}
+ to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes zuneFadeIn{
+ from{opacity:0;transform:translateY(-8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes zuneIconPop{
+ 0%{opacity:0;transform:scale(.78) rotate(-8deg)}
+ 70%{transform:scale(1.06) rotate(2deg)}
+ 100%{opacity:1;transform:scale(1) rotate(0)}
+}
+@keyframes zuneSoftPulse{
+ 0%,100%{box-shadow:0 0 0 0 rgba(21,150,83,0)}
+ 50%{box-shadow:0 0 0 5px rgba(21,150,83,.07)}
+}
+.login-page .header{animation:zuneFadeIn .55s ease-out both}
+.login-page .container{animation:zuneFadeUp .72s cubic-bezier(.2,.75,.25,1) .08s both}
+.login-page .top-icon{animation:zuneIconPop .65s cubic-bezier(.2,.8,.25,1) .28s both}
+.login-page .heading{animation:zuneFadeUp .55s ease-out .22s both}
+.login-page #loginForm .form-group{animation:zuneFadeUp .48s ease-out both}
+.login-page #loginForm .form-group:nth-child(1){animation-delay:.30s}
+.login-page #loginForm .form-group:nth-child(2){animation-delay:.39s}
+.login-page .forgot{animation:zuneFadeUp .45s ease-out .46s both}
+.login-page #loginButton{animation:zuneFadeUp .45s ease-out .52s both}
+.login-page .footer{animation:zuneFadeIn .6s ease-out .45s both}
+.login-page .form-group input{transition:border-color .22s ease,box-shadow .22s ease,background .22s ease,transform .22s ease}
+.login-page .form-group input:focus{transform:translateY(-1px)}
+.login-page .toggle-password,.login-page .forgot a,.login-page .footer a{transition:color .2s ease,opacity .2s ease}
+.login-page .forgot a:hover,.login-page .footer a:hover{color:#064d2b;opacity:.78}
+.login-page .submit-btn,.login-page .choice-btn{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+.login-page .submit-btn:active,.login-page .choice-btn:active{transform:translateY(1px) scale(.99)}
+.login-page .message{animation:zuneFadeUp .28s ease-out both}
+.login-page .choice-panel.is-entering{animation:zuneFadeUp .5s cubic-bezier(.2,.75,.25,1) both}
+.login-page .choice-panel.is-entering .choice-card{animation:zuneFadeUp .45s ease-out both}
+.login-page .choice-panel.is-entering .choice-card:nth-of-type(2){animation-delay:.09s}
+.login-page .choice-panel.is-entering .logout-btn{animation:zuneFadeIn .4s ease-out .18s both}
+.login-page .container.is-switching{animation:zuneFadeUp .35s ease-out both}
+@media(prefers-reduced-motion:reduce){
+ .login-page .header,.login-page .container,.login-page .top-icon,
+ .login-page .heading,.login-page #loginForm .form-group,
+ .login-page .forgot,.login-page #loginButton,.login-page .footer,
+ .login-page .message,.login-page .choice-panel.is-entering,
+ .login-page .choice-panel.is-entering .choice-card,
+ .login-page .choice-panel.is-entering .logout-btn{animation:none!important}
+ .login-page .form-group input,.login-page .toggle-password,
+ .login-page .forgot a,.login-page .footer a,.login-page .submit-btn,
+ .login-page .choice-btn{transition:none!important}
+}
+
+/* Premium login atmosphere and interaction states */
+@keyframes zuneAmbientDrift{
+  0%,100%{transform:translate3d(-2%,0,0) scale(1)}
+  50%{transform:translate3d(2%,1.5%,0) scale(1.06)}
+}
+@keyframes zuneLogoReveal{
+  from{opacity:0;transform:scale(.82)}
+  to{opacity:1;transform:scale(1)}
+}
+@keyframes zuneButtonSpinner{
+  to{transform:rotate(360deg)}
+}
+.login-page{
+  position:relative;
+  overflow-x:hidden;
+  isolation:isolate;
+}
+.login-page::before{
+  content:"";
+  position:fixed;
+  z-index:-1;
+  inset:-18%;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 18% 28%,rgba(21,150,83,.13),transparent 34%),
+    radial-gradient(ellipse at 78% 68%,rgba(73,181,119,.10),transparent 36%),
+    linear-gradient(125deg,rgba(255,255,255,.12),rgba(221,244,229,.2));
+  animation:zuneAmbientDrift 18s ease-in-out infinite;
+}
+.login-page .brand .logo{
+  animation:zuneLogoReveal .85s cubic-bezier(.2,.75,.25,1) .18s both;
+}
+.login-page #loginButton[aria-busy="true"]{
+  cursor:wait;
+  opacity:1;
+  filter:saturate(.92);
+}
+.login-page #loginButton[aria-busy="true"]::before{
+  content:"";
+  width:16px;
+  height:16px;
+  flex:0 0 16px;
+  margin-right:11px;
+  border:2px solid rgba(255,255,255,.38);
+  border-top-color:#fff;
+  border-radius:50%;
+  animation:zuneButtonSpinner .85s linear infinite;
+}
+.login-page #loginButton:focus-visible,
+.login-page .toggle-password:focus-visible,
+.login-page a:focus-visible,
+.login-page .choice-btn:focus-visible{
+  outline:3px solid rgba(21,150,83,.28);
+  outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  .login-page::before,.login-page .brand .logo,
+  .login-page #loginButton[aria-busy="true"]::before{
+    animation:none!important;
+  }
+}
+
+
+/* Continuous premium motion: calm, low-amplitude movement while the page is open */
+@keyframes zuneCardFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -5px}
+}
+@keyframes zuneLogoGlow{
+  0%,100%{filter:drop-shadow(0 5px 10px rgba(8,123,66,.16))}
+  50%{filter:drop-shadow(0 7px 15px rgba(8,123,66,.34))}
+}
+@keyframes zuneIconFloat{
+  0%,100%{translate:0 0;box-shadow:inset 0 0 0 1px #d9eee0,0 5px 16px rgba(8,123,66,.04)}
+  50%{translate:0 -3px;box-shadow:inset 0 0 0 1px #d9eee0,0 9px 22px rgba(8,123,66,.11)}
+}
+@keyframes zuneButtonShimmer{
+  0%,78%,100%{background-position:0% 50%}
+  88%{background-position:100% 50%}
+}
+.login-page .container{
+  animation:zuneFadeUp .72s cubic-bezier(.2,.75,.25,1) .08s both,
+            zuneCardFloat 15s ease-in-out 1s infinite;
+  will-change:translate;
+}
+.login-page .brand .logo{
+  animation:zuneLogoReveal .85s cubic-bezier(.2,.75,.25,1) .18s both,
+            zuneLogoGlow 8s ease-in-out 1s infinite;
+}
+.login-page .top-icon{
+  animation:zuneIconPop .65s cubic-bezier(.2,.8,.25,1) .28s both,
+            zuneIconFloat 10s ease-in-out 1.2s infinite;
+}
+.login-page .submit-btn:not(:disabled),
+.login-page .choice-btn{
+  background-size:200% 100%!important;
+  animation:zuneButtonShimmer 12s ease-in-out 2s infinite;
+}
+.login-page .choice-card{
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+}
+.login-page .choice-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 32px rgba(7,55,31,.09);
+}
+@media(prefers-reduced-motion:reduce){
+  .login-page .container,.login-page .brand .logo,.login-page .top-icon,
+  .login-page .submit-btn,.login-page .choice-btn{
+    animation:none!important;
+    will-change:auto;
+  }
+}

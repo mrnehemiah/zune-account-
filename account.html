@@ -201,6 +201,14 @@
       overflow-wrap: anywhere;
     }
 
+    .profile-info > .zune-id {
+      margin-top: 7px;
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
     .status {
       display: inline-flex;
       align-items: center;
@@ -479,7 +487,7 @@
       }
     }
   </style>
-</head>
+<style>.zune-account-nav{display:flex;gap:7px;overflow-x:auto;padding:10px max(14px,calc((100% - 1120px)/2));background:var(--surface,#fff);border-bottom:1px solid var(--line,#e2ebe5);position:relative;top:auto;z-index:2;scrollbar-width:thin}.zune-account-nav a{white-space:nowrap;text-decoration:none;color:var(--muted,#697b70);font-size:11px;font-weight:800;padding:9px 12px;border-radius:999px;background:var(--soft,#eaf6ee)}.zune-account-nav a:hover,.zune-account-nav a:focus{background:#087b42;color:#fff}@media(max-width:600px){.zune-account-nav{padding:9px 12px}}</style></head>
 
 <body>
 
@@ -499,7 +507,9 @@
       ⚙
     </button>
 
-  </header>
+  </header><nav class="zune-account-nav" aria-label="ZUNE Account navigation">
+<a href="account-centre.html">Overview</a><a href="identity.html">Identity</a><a href="security.html">Security</a><a href="verification.html">Verification</a><a href="connected-services.html">Services</a><a href="privacy.html">Privacy</a><a href="addresses.html">Addresses</a><a href="trusted-contacts.html">Trusted</a><a href="support.html">Support</a><a href="rewards.html">Rewards</a><a href="data-center.html">My Data</a><a href="accessibility.html">Accessibility</a><a href="account-preferences.html">Preferences</a>
+</nav>
 
   <!-- MAIN CONTENT -->
 
@@ -562,6 +572,7 @@
           </div>
 
           <p id="email">Loading...</p>
+          <p class="zune-id" id="zuneIdLine">ZUNE ID · Loading...</p>
 
           <div class="status">
             <span>●</span>
@@ -581,6 +592,11 @@
         <div class="detail-row">
           <span class="detail-label">Full Name</span>
           <span class="detail-value" id="detailName">—</span>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">ZUNE Account ID</span>
+          <span class="detail-value" id="detailZuneId">—</span>
         </div>
 
         <div class="detail-row">
@@ -650,6 +666,24 @@
             <div class="menu-text">
               <h3>Privacy</h3>
               <p>Manage your privacy settings</p>
+            </div>
+            <span class="arrow">›</span>
+          </a>
+
+          <a href="connected-services.html" class="menu-item">
+            <div class="menu-icon">🔗</div>
+            <div class="menu-text">
+              <h3>Connected Services</h3>
+              <p>Access all ZUNE platforms with your account</p>
+            </div>
+            <span class="arrow">›</span>
+          </a>
+
+          <a href="account-centre.html" class="menu-item">
+            <div class="menu-icon">✨</div>
+            <div class="menu-text">
+              <h3>Account Centre</h3>
+              <p>Manage identity, data and account tools</p>
             </div>
             <span class="arrow">›</span>
           </a>
@@ -763,6 +797,7 @@
             email,
             phone_number,
             role,
+            zune_id,
             is_verified,
             created_at
           `)
@@ -797,11 +832,15 @@
         const isVerified =
           profile?.is_verified === true;
 
+        const zuneId = profile?.zune_id || "Pending assignment";
+
         // PROFILE CARD
 
         document.getElementById("fullName").textContent = name;
 
         document.getElementById("email").textContent = email;
+        document.getElementById("zuneIdLine").textContent =
+          "ZUNE ID · " + zuneId;
 
         document.getElementById("avatar").textContent =
           name.trim().charAt(0).toUpperCase() || "Z";
@@ -811,6 +850,7 @@
         document.getElementById("detailName").textContent = name;
 
         document.getElementById("detailEmail").textContent = email;
+        document.getElementById("detailZuneId").textContent = zuneId;
 
         document.getElementById("detailPhone").textContent = phone;
 
@@ -905,5 +945,6 @@
 
   </script>
 
+<script src="account-preferences-runtime.js"></script>
 </body>
 </html>

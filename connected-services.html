@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087b42">
+<title>Connected Services | ZUNE Account</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--green:#087b42;--deep:#064e2c;--ink:#17372a;--muted:#718078;--line:#e4eee7;--bg:#f5f9f6;--surface:#fff;--soft:#eaf7ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}
+header{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 max(18px,calc((100% - 1040px)/2));position:sticky;top:0;z-index:5}
+header a{color:var(--green);font-size:25px;text-decoration:none}header strong{font-size:18px}
+main{max-width:1040px;margin:34px auto;padding:0 18px 48px}
+.hero{border-radius:24px;padding:30px;color:#fff;background:radial-gradient(circle at 90% 10%,#ffffff24,transparent 30%),linear-gradient(120deg,var(--green),var(--deep));box-shadow:0 16px 36px #075c341f}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:#d4f3df}.hero h1{margin:10px 0 8px;font-size:clamp(25px,5vw,34px)}.hero p{margin:0;max-width:620px;color:#e0f4e7;font-size:14px;line-height:1.7}
+.identity{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}.pill{border:1px solid #ffffff4d;background:#ffffff16;border-radius:999px;padding:8px 12px;font-size:11px;font-weight:700}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:30px 2px 14px}.section-head h2{font-size:17px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.service{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:19px;display:flex;gap:14px;align-items:flex-start;min-height:150px;transition:transform .18s,border-color .18s,box-shadow .18s}
+.service:hover{transform:translateY(-2px);border-color:#9bc9aa;box-shadow:0 12px 28px #17372a0b}
+.icon{width:46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:21px;flex:none}
+.info{min-width:0;flex:1}.info h3{font-size:15px;margin:2px 0 6px}.info p{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 13px}
+.action{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-weight:800;font-size:11px;text-decoration:none}
+.access{display:inline-block;border-radius:999px;padding:5px 8px;font-size:9px;font-weight:800;letter-spacing:.5px;background:#eaf7ef;color:#087b42;margin-bottom:9px}
+.access.restricted{background:#f2f4f2;color:#6e7a72}
+.service.locked{opacity:.66}.service.locked .action{color:#7b867f;pointer-events:none}
+.note{margin-top:20px;padding:15px 17px;background:#fff;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:12px;line-height:1.7}
+.state{padding:26px;text-align:center;color:var(--muted)}.spinner{width:28px;height:28px;border:3px solid #dcebe1;border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}@keyframes spin{to{transform:rotate(360deg)}}
+.error{display:none;padding:14px;border-radius:12px;background:#fff0f0;border:1px solid #f3cccc;color:#a32121;font-size:13px}
+@media(max-width:620px){main{margin:22px auto}.hero{padding:24px 20px;border-radius:20px}.grid{grid-template-columns:1fr}.service{min-height:unset}.section-head{align-items:start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Premium responsive refinement */
+:root{--green:#087b42;--deep:#043b27;--ink:#102b20;--muted:#697b70;--line:#e2ebe5;--bg:#f5f8f6;--surface:#fff;--soft:#eaf6ee}
+body{font-family:Inter,"Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;background:linear-gradient(180deg,#f3f8f4,#f8faf9 42%,#f3f8f4)}
+header{height:72px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px)}
+header strong{font-size:16px}
+main{max-width:1120px;margin:36px auto;padding:0 22px 58px}
+.hero{padding:clamp(28px,5vw,44px);border-radius:28px;background:radial-gradient(ellipse at 88% 6%,#65d69a55,transparent 32%),linear-gradient(125deg,#075b37,#043b27 76%);box-shadow:0 22px 52px #06452b22}
+.hero h1{font-size:clamp(30px,5vw,42px);letter-spacing:-.045em}
+.hero p{font-size:14px;max-width:700px}
+.section-head{margin:32px 2px 16px}.section-head h2{font-size:20px;letter-spacing:-.025em}
+.grid{gap:16px}
+.service{padding:22px;border-radius:20px;min-height:165px;box-shadow:0 8px 26px rgba(13,55,34,.045);transition:transform .2s,border-color .2s,box-shadow .2s}
+.service:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(13,55,34,.09)}
+.icon{width:48px;height:48px;border-radius:15px}
+.info h3{font-size:16px;letter-spacing:-.02em}
+.info p{font-size:12px}
+.action{font-size:12px}
+.note{border-radius:16px;padding:17px 19px}
+@media(max-width:650px){main{margin:20px auto;padding:0 15px 42px}.hero{padding:26px 21px;border-radius:22px}.grid{grid-template-columns:1fr}.service{padding:19px;border-radius:17px}.section-head{margin-top:25px}}
+
+</style>
+<style>.zune-account-nav{display:flex;gap:7px;overflow-x:auto;padding:10px max(14px,calc((100% - 1120px)/2));background:var(--surface,#fff);border-bottom:1px solid var(--line,#e2ebe5);position:relative;top:auto;z-index:2;scrollbar-width:thin}.zune-account-nav a{white-space:nowrap;text-decoration:none;color:var(--muted,#697b70);font-size:11px;font-weight:800;padding:9px 12px;border-radius:999px;background:var(--soft,#eaf6ee)}.zune-account-nav a:hover,.zune-account-nav a:focus{background:#087b42;color:#fff}@media(max-width:600px){.zune-account-nav{padding:9px 12px}}</style></head>
+<body>
+<header><a href="account.html" aria-label="Back to account">‹</a><strong>Connected Services</strong></header><nav class="zune-account-nav" aria-label="ZUNE Account navigation">
+<a href="account-centre.html">Overview</a><a href="identity.html">Identity</a><a href="security.html">Security</a><a href="verification.html">Verification</a><a href="connected-services.html">Services</a><a href="privacy.html">Privacy</a><a href="addresses.html">Addresses</a><a href="trusted-contacts.html">Trusted</a><a href="support.html">Support</a><a href="rewards.html">Rewards</a><a href="data-center.html">My Data</a><a href="accessibility.html">Accessibility</a><a href="account-preferences.html">Preferences</a>
+</nav>
+<main>
+<section class="hero">
+  <div class="eyebrow">ZUNE ECOSYSTEM</div>
+  <h1>One identity. All ZUNE.</h1>
+  <p>Fikia huduma za ZUNE kwa kutumia utambulisho wako mmoja. Huduma zinazoonekana hapa hutegemea role na ruhusa zilizounganishwa na akaunti yako.</p>
+  <div class="identity"><span class="pill" id="accountId">ZUNE ID · Loading</span><span class="pill" id="accountRole">ACCOUNT · Loading</span></div>
+</section>
+<div class="section-head"><div><h2>Huduma za ZUNE</h2><p>Chagua mfumo unaotaka kuendelea nao.</p></div></div>
+<div id="loading" class="state"><div class="spinner"></div>Inapakia huduma zako...</div>
+<div id="error" class="error"></div>
+<section class="grid" id="services" hidden>
+  <article class="service" data-service="marketplace">
+    <div class="icon">🛍️</div><div class="info"><span class="access">ALL ACCOUNTS</span><h3>ZUNE Marketplace</h3><p>Nunua, tafuta bidhaa na ufuatilie shughuli zako za marketplace.</p><a class="action" href="https://mrnehemiah.github.io/" target="_blank" rel="noopener">Fungua Marketplace ↗</a></div>
+  </article>
+  <article class="service" data-service="seller">
+    <div class="icon">🏪</div><div class="info"><span class="access restricted" id="sellerAccess">SELLER ACCESS</span><h3>Seller Portal</h3><p>Simamia duka na shughuli za biashara. Seller anahitaji duka lililoundwa na ombi lake kuidhinishwa.</p><a class="action" href="https://mrnehemiah.github.io/zuneacts/" target="_blank" rel="noopener">Fungua Seller Portal ↗</a></div>
+  </article>
+  <article class="service" data-service="delivery">
+    <div class="icon">🚚</div><div class="info"><span class="access restricted" id="driverAccess">DRIVER ACCESS</span><h3>ZUNE Delivery</h3><p>Fikia mfumo wa delivery kwa ruhusa ya Driver au Admin.</p><a class="action" href="https://mrnehemiah.github.io/Zune-delivery-/login.html" target="_blank" rel="noopener">Fungua Delivery ↗</a></div>
+  </article>
+  <article class="service" data-service="admin">
+    <div class="icon">🛡️</div><div class="info"><span class="access restricted" id="adminAccess">ADMIN ONLY</span><h3>ZUNE Admin Control Center</h3><p>Sehemu ya usimamizi wa mifumo ya ZUNE kwa Admin aliyeidhinishwa.</p><a class="action" href="https://mrnehemiah.github.io/admin/" target="_blank" rel="noopener">Fungua Admin Center ↗</a></div>
+  </article>
+</section>
+<div class="note">Kumbuka: kurasa hizi zinaweza kuwa kwenye domains tofauti. Hivyo session ya ZUNE Account haimaanishi moja kwa moja kuwa kila portal tayari imeunganishwa kwa SSO. Kila portal bado inathibitisha session na ruhusa zake kwa usalama.</div>
+</main>
+<script>
+const SUPABASE_URL="https://rpkogiieegqgxqbzwxwo.supabase.co";
+const SUPABASE_KEY="sb_publishable_2TEqZv-NBM9n5knU46ngqA_wqO3V1uf";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+function setServiceAccess(key,allowed,label){const card=document.querySelector('[data-service="'+key+'"]');const tag=card.querySelector(".access");card.classList.toggle("locked",!allowed);tag.classList.toggle("restricted",!allowed);tag.textContent=label;if(!allowed){const link=card.querySelector("a");link.setAttribute("aria-disabled","true");link.addEventListener("click",event=>event.preventDefault());link.textContent="Huna ruhusa ya kuingia";}}
+async function loadServices(){
+ try{
+  const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+  if(authError||!user){location.replace("login.html");return;}
+  const {data:profile,error:profileError}=await supabaseClient.from("profiles").select("role,zune_id,account_status").eq("id",user.id).maybeSingle();
+  if(profileError)throw profileError;
+  if(profile?.account_status&&profile.account_status!=="active"){throw new Error("Akaunti yako haipo kwenye hali ya Active. Wasiliana na Support.");}
+  const roles=new Set([profile?.role].filter(Boolean));
+  const {data:memberships,error:rolesError}=await supabaseClient.from("user_roles").select("role,is_active").eq("user_id",user.id).eq("is_active",true);
+  if(!rolesError)(memberships||[]).forEach(item=>roles.add(item.role));
+  const admin=roles.has("admin"),seller=roles.has("vendor"),driver=roles.has("driver");
+  document.getElementById("accountId").textContent="ZUNE ID · "+(profile?.zune_id||"Inasubiri kupangiwa");
+  document.getElementById("accountRole").textContent="ACCOUNT · "+(admin?"ADMIN":Array.from(roles).map(x=>x.toUpperCase()).join(" / ")||"USER");
+  setServiceAccess("seller",admin||seller,admin?"ADMIN VIEW":seller?"SELLER ACCESS":"SELLER ACCESS · LOCKED");
+  setServiceAccess("delivery",admin||driver,admin?"ADMIN VIEW":driver?"DRIVER ACCESS":"DRIVER ACCESS · LOCKED");
+  setServiceAccess("admin",admin,admin?"ADMIN ACCESS":"ADMIN ONLY · LOCKED");
+  document.getElementById("loading").hidden=true;
+  document.getElementById("services").hidden=false;
+ }catch(error){document.getElementById("loading").hidden=true;const box=document.getElementById("error");box.style.display="block";box.textContent=error.message||"Imeshindikana kupakia huduma. Tafadhali jaribu tena.";}
+}
+loadServices();
+</script>
+<script src="account-preferences-runtime.js"></script>
+</body>
+</html>
