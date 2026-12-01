@@ -30,6 +30,27 @@ main{max-width:1040px;margin:34px auto;padding:0 18px 48px}
 .error{display:none;padding:14px;border-radius:12px;background:#fff0f0;border:1px solid #f3cccc;color:#a32121;font-size:13px}
 @media(max-width:620px){main{margin:22px auto}.hero{padding:24px 20px;border-radius:20px}.grid{grid-template-columns:1fr}.service{min-height:unset}.section-head{align-items:start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Premium responsive refinement */
+:root{--green:#087b42;--deep:#043b27;--ink:#102b20;--muted:#697b70;--line:#e2ebe5;--bg:#f5f8f6;--surface:#fff;--soft:#eaf6ee}
+body{font-family:Inter,"Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;background:linear-gradient(180deg,#f3f8f4,#f8faf9 42%,#f3f8f4)}
+header{height:72px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px)}
+header strong{font-size:16px}
+main{max-width:1120px;margin:36px auto;padding:0 22px 58px}
+.hero{padding:clamp(28px,5vw,44px);border-radius:28px;background:radial-gradient(ellipse at 88% 6%,#65d69a55,transparent 32%),linear-gradient(125deg,#075b37,#043b27 76%);box-shadow:0 22px 52px #06452b22}
+.hero h1{font-size:clamp(30px,5vw,42px);letter-spacing:-.045em}
+.hero p{font-size:14px;max-width:700px}
+.section-head{margin:32px 2px 16px}.section-head h2{font-size:20px;letter-spacing:-.025em}
+.grid{gap:16px}
+.service{padding:22px;border-radius:20px;min-height:165px;box-shadow:0 8px 26px rgba(13,55,34,.045);transition:transform .2s,border-color .2s,box-shadow .2s}
+.service:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(13,55,34,.09)}
+.icon{width:48px;height:48px;border-radius:15px}
+.info h3{font-size:16px;letter-spacing:-.02em}
+.info p{font-size:12px}
+.action{font-size:12px}
+.note{border-radius:16px;padding:17px 19px}
+@media(max-width:650px){main{margin:20px auto;padding:0 15px 42px}.hero{padding:26px 21px;border-radius:22px}.grid{grid-template-columns:1fr}.service{padding:19px;border-radius:17px}.section-head{margin-top:25px}}
+
 </style>
 </head>
 <body>
