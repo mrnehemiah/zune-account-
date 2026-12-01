@@ -161,13 +161,15 @@ function message(id,text,type=""){const el=document.getElementById(id);el.textCo
 function safe(v){return v==null||v===""?"Not provided":String(v);}
 async function init(){
  const {data,error}=await db.auth.getUser(); if(error||!data.user){location.replace("login.html");return;} user=data.user;
- const {data:p,error:pe}=await db.from("profiles").select("id,full_name,email,phone_number,role,zune_id,is_verified,created_at,account_status,avatar_path,date_of_birth").eq("id",user.id).maybeSingle();
+ const {data:p,error:pe}=await db.from("profiles").select("id,full_name,email,phone_number,role,zune_id,is_verified,created_at,account_status,avatar_path").eq("id",user.id).maybeSingle();
  if(pe) throw pe; profile=p||{};
- const [pref,loc]=await Promise.all([
+ const [pref,loc,birthProfile]=await Promise.all([
   db.from("privacy_preferences").select("preferences").eq("user_id",user.id).maybeSingle(),
-  db.from("notification_user_locales").select("locale").eq("user_id",user.id).maybeSingle()
+  db.from("notification_user_locales").select("locale").eq("user_id",user.id).maybeSingle(),
+  db.from("profiles").select("date_of_birth").eq("id",user.id).maybeSingle()
  ]);
  if(!pref.error) privacyPrefs=pref.data?.preferences||{}; if(!loc.error) locale=loc.data?.locale||"sw";
+ if(!birthProfile.error&&birthProfile.data?.date_of_birth) profile.date_of_birth=birthProfile.data.date_of_birth;
  const name=profile.full_name||user.user_metadata?.full_name||"ZUNE User",email=profile.email||user.email||"";
  const zid=profile.zune_id||"Pending assignment",role=profile.role||"user";
  document.getElementById("zuneId").textContent="ZUNE ID · "+zid;document.getElementById("role").textContent="ROLE · "+role.toUpperCase();document.getElementById("verify").textContent="VERIFICATION · "+(profile.is_verified?"VERIFIED":"NOT VERIFIED");
