@@ -1,0 +1,17 @@
+name: ZUNE Account UI checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  account-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate premium account pages and login contract
+        run: node scripts/check-account-ui.mjs
