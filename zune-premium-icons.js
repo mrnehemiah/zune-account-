@@ -1,0 +1,8 @@
+/* ZUNE Account premium icon system — replaces decorative emoji icons with Lucide SVGs */
+(()=>{'use strict';
+const icons={'🔐':'shield-check','🔒':'lock','🔓':'lock-open','👤':'user-round','🧑':'user-round','📧':'mail','✉️':'mail','📩':'mail-open','🪪':'contact-round','🆔':'badge-check','✓':'check','✅':'circle-check','⚙️':'settings','⚙':'settings','🛡️':'shield-check','🛡':'shield-check','🔔':'bell','📱':'smartphone','🌐':'globe','🔗':'link-2','📍':'map-pin','🏠':'house','📦':'package','🎁':'gift','⭐':'star','🏆':'trophy','💬':'message-circle','❓':'circle-help','🆘':'life-buoy','♿':'accessibility','🗂️':'folder-kanban','📊':'chart-no-axes-combined','🧾':'receipt-text','🗑️':'trash-2','🚪':'log-out','👁️':'eye','👁':'eye','🔑':'key-round','🪪':'contact-round','🧭':'compass','🌙':'moon','☀️':'sun','◐':'contrast','📄':'file-text','💳':'credit-card','🔍':'search','✏️':'pencil','📷':'camera','🖼️':'image','🧑‍🤝‍🧑':'users-round','📥':'inbox','📤':'send','🔄':'refresh-cw'};
+const selectors='.setting-icon,.security-icon,.top-icon,.icon-box,.ico,.tile-icon,.icon-wrap';
+function run(){document.querySelectorAll(selectors).forEach(el=>{if(el.dataset.zaIconDone)return;const key=el.textContent.trim();const name=icons[key];if(!name||!window.lucide)return;el.dataset.zaIconDone='1';el.textContent='';const svg=document.createElement('i');svg.setAttribute('data-lucide',name);svg.className='zune-lucide';el.appendChild(svg)});if(window.lucide)window.lucide.createIcons({attrs:{'stroke-width':1.8}})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
+const observer=new MutationObserver(()=>run());observer.observe(document.documentElement,{childList:true,subtree:true});
+})();
