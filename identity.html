@@ -128,7 +128,7 @@ body.module-page main{max-width:1120px;padding-top:26px}
 body.module-page main>.panel.module-active{border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(18px,3vw,28px)}
 body.module-page main>.panel.module-active h2{font-size:clamp(20px,3vw,25px);letter-spacing:-.03em}
 @media(max-width:600px){.module-nav{top:66px;padding:9px 12px}body.module-page main{padding:18px 14px 44px}}
-</style><style>.zune-account-nav{display:flex;gap:7px;overflow-x:auto;padding:10px max(14px,calc((100% - 1120px)/2));background:var(--surface,#fff);border-bottom:1px solid var(--line,#e2ebe5);position:relative;top:auto;z-index:2;scrollbar-width:thin}.zune-account-nav a{white-space:nowrap;text-decoration:none;color:var(--muted,#697b70);font-size:11px;font-weight:800;padding:9px 12px;border-radius:999px;background:var(--soft,#eaf6ee)}.zune-account-nav a:hover,.zune-account-nav a:focus{background:#087b42;color:#fff}@media(max-width:600px){.zune-account-nav{padding:9px 12px}}</style></head>
+</style><style>.zune-account-nav{display:flex;gap:7px;overflow-x:auto;padding:10px max(14px,calc((100% - 1120px)/2));background:var(--surface,#fff);border-bottom:1px solid var(--line,#e2ebe5);position:relative;top:auto;z-index:2;scrollbar-width:thin}.zune-account-nav a{white-space:nowrap;text-decoration:none;color:var(--muted,#697b70);font-size:11px;font-weight:800;padding:9px 12px;border-radius:999px;background:var(--soft,#eaf6ee)}.zune-account-nav a:hover,.zune-account-nav a:focus{background:#087b42;color:#fff}@media(max-width:600px){.zune-account-nav{padding:9px 12px}}</style><link rel="stylesheet" href="zune-premium.css?v=20261204-premium-1">\n</head>
 <body>
 <header><a href="account.html" aria-label="Back to account">‹</a><strong>ZUNE Account Centre</strong></header><nav class="zune-account-nav" aria-label="ZUNE Account navigation"><a href="account-centre.html">Overview</a><a href="identity.html">Identity</a><a href="security.html">Security</a><a href="verification.html">Verification</a><a href="connected-services.html">Services</a><a href="privacy.html">Privacy</a><a href="addresses.html">Addresses</a><a href="trusted-contacts.html">Trusted</a><a href="support.html">Support</a><a href="rewards.html">Rewards</a><a href="data-center.html">My Data</a><a href="accessibility.html">Accessibility</a><a href="account-preferences.html">Preferences</a></nav>
 <main>
@@ -264,4 +264,4 @@ init().catch(e=>{document.getElementById("globalResult").textContent="Unable to 
  document.querySelectorAll(".module-nav a").forEach(a=>{if(a.textContent.trim()===labels["identityPanel"]){a.style.background="var(--g)";a.style.color="#fff";}});
  const header=document.querySelector("header strong");if(header)header.textContent="ZUNE Digital Identity Card";
 })();
-</script></body></html>
+</script><script src="https://unpkg.com/lucide@latest"></script><script src="zune-premium-icons.js?v=20261204-premium-1"></script>\n</body></html>
