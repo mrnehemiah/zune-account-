@@ -54,3 +54,109 @@ main>*:nth-child(2){animation-delay:.04s}main>*:nth-child(3){animation-delay:.08
  input,select,textarea{font-size:16px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+
+/* ZUNE ACCOUNT — unified page-by-page finish */
+:root{
+ --za-radius-sm:13px;--za-radius-md:18px;--za-radius-lg:26px;
+ --za-ease:cubic-bezier(.2,.75,.25,1);
+}
+body{isolation:isolate}
+a,button,input,select,textarea{ -webkit-tap-highlight-color:transparent }
+a,button{transition:color .2s var(--za-ease),background .2s var(--za-ease),border-color .2s var(--za-ease),box-shadow .2s var(--za-ease),transform .2s var(--za-ease)}
+button,[type=button],[type=submit]{font-family:inherit}
+:where(.container,.panel,.section,.card,.choice-card,.service-card,.settings-group,.setting,.tile,.security-item,.module-card,.data-card,.preference-card){
+ border-radius:var(--za-radius-md)!important;
+}
+:where(input:not([type=checkbox]):not([type=radio]),select,textarea){
+ min-height:48px;border:1px solid var(--za-line)!important;border-radius:13px!important;
+ background:rgba(255,255,255,.78)!important;color:var(--za-ink)!important;
+ padding:12px 14px!important;box-shadow:inset 0 1px 1px rgba(20,50,32,.025);
+ transition:border-color .2s,box-shadow .2s,background .2s;
+}
+:where(input,select,textarea):focus{
+ outline:none!important;border-color:rgba(23,107,70,.58)!important;
+ box-shadow:0 0 0 4px rgba(23,107,70,.10)!important;background:#fff!important;
+}
+:where(label){color:var(--za-ink)}
+:where(button,.btn,.submit-btn,.choice-btn){
+ border-radius:13px!important;font-weight:750;letter-spacing:.005em;
+}
+:where(button,.btn,.submit-btn,.choice-btn):focus-visible,a:focus-visible{
+ outline:3px solid rgba(185,154,97,.65)!important;outline-offset:3px;
+}
+:where(.btn-primary,.submit-btn,button[type=submit]){
+ box-shadow:0 9px 22px rgba(13,75,47,.16)!important;
+}
+:where(.btn-primary,.submit-btn,button[type=submit]):hover{
+ transform:translateY(-2px);box-shadow:0 14px 28px rgba(13,75,47,.20)!important;
+}
+:where(.service-card,.choice-card,.panel,.section,.tile,.setting,.settings-group,.card){
+ transition:transform .22s var(--za-ease),box-shadow .22s var(--za-ease),border-color .22s var(--za-ease);
+}
+:where(.service-card,.choice-card,.tile):hover{
+ transform:translateY(-3px);box-shadow:0 18px 42px rgba(22,49,34,.09)!important;
+}
+:where(.service-icon,.security-icon,.top-icon,.icon-box,.ico,.tile-icon,.icon-wrap,.float-icon,.choice-icon){
+ display:grid;place-items:center;flex-shrink:0;
+ background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(231,242,234,.9))!important;
+ color:var(--za-green)!important;border:1px solid rgba(23,107,70,.10);
+ box-shadow:0 7px 16px rgba(22,49,34,.06);
+}
+.zune-lucide{width:1.15em;height:1.15em;stroke-width:1.8;vertical-align:middle}
+:where(.service-icon,.security-icon,.float-icon,.choice-icon) .zune-lucide{width:23px;height:23px}
+:where(.message,.status,.alert){border-radius:13px}
+:where(.zune-account-nav a){transition:all .18s var(--za-ease)}
+footer{letter-spacing:.005em}
+img{max-width:100%}
+
+/* Login: remove the decorative icon and replace the solid box with a glass panel */
+body.login-page{
+ background:
+ radial-gradient(ellipse at 16% 14%,rgba(185,154,97,.18),transparent 33%),
+ radial-gradient(ellipse at 88% 78%,rgba(23,107,70,.16),transparent 38%),
+ linear-gradient(135deg,#f7f8f5 0%,#e9f0e9 52%,#f5f7f2 100%)!important;
+}
+body.login-page:after{
+ content:"";position:fixed;inset:-35%;z-index:-1;pointer-events:none;
+ background:radial-gradient(circle,rgba(255,255,255,.62),transparent 34%);
+ animation:za-soft-light 18s ease-in-out infinite alternate;
+}
+@keyframes za-soft-light{from{transform:translate3d(-4%, -2%,0)}to{transform:translate3d(5%,4%,0)}}
+body.login-page .header{background:rgba(255,255,255,.48)!important;border-bottom-color:rgba(255,255,255,.7)!important}
+body.login-page .main{min-height:calc(100vh - 130px);padding:44px 18px}
+body.login-page .container{
+ width:min(100%,490px)!important;max-width:490px!important;padding:clamp(26px,5vw,44px)!important;
+ background:rgba(255,255,255,.34)!important;
+ border:1px solid rgba(255,255,255,.78)!important;
+ border-radius:28px!important;
+ box-shadow:0 28px 90px rgba(18,55,35,.12),inset 0 1px 0 rgba(255,255,255,.8)!important;
+ backdrop-filter:blur(28px) saturate(145%)!important;
+ -webkit-backdrop-filter:blur(28px) saturate(145%)!important;
+}
+body.login-page .top-icon{display:none!important}
+body.login-page .heading{margin-bottom:28px}
+body.login-page .heading h1{font-size:clamp(28px,5vw,35px);letter-spacing:-.045em}
+body.login-page .heading p{max-width:360px;margin:0 auto;font-size:13px}
+body.login-page .form-group{margin-bottom:19px}
+body.login-page .form-group label{font-size:12px;font-weight:750;margin-bottom:8px}
+body.login-page .form-group input{
+ height:54px!important;border-radius:14px!important;background:rgba(255,255,255,.68)!important;
+ border-color:rgba(27,66,46,.13)!important;padding:0 16px!important;
+}
+body.login-page .password-wrap input{padding-right:78px!important}
+body.login-page .toggle-password{border-radius:9px!important}
+body.login-page .forgot{margin:0 0 20px}
+body.login-page .submit-btn{min-height:54px;width:100%;border-radius:14px!important}
+body.login-page .choice-panel{margin-top:5px}
+body.login-page .choice-card{
+ background:rgba(255,255,255,.48)!important;border:1px solid rgba(255,255,255,.78)!important;
+ backdrop-filter:blur(16px);box-shadow:0 12px 30px rgba(18,55,35,.07)!important;
+}
+body.login-page .choice-icon{width:46px;height:46px;border-radius:14px}
+body.login-page .message{margin-top:14px}
+@media(max-width:600px){
+ body.login-page .main{padding:28px 14px}
+ body.login-page .container{padding:27px 20px!important;border-radius:23px!important}
+}
+@media(prefers-reduced-motion:reduce){body.login-page:after{animation:none!important}}
