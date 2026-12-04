@@ -18,4 +18,8 @@ const css=fs.readFileSync(path.join(root,'zune-premium.css'),'utf8');
 assert.ok(css.includes('--za-green')&&css.includes('--za-gold'),'Premium design tokens missing');
 const icons=fs.readFileSync(path.join(root,'zune-premium-icons.js'),'utf8');
 assert.ok(icons.includes('lucide.createIcons'),'Lucide icon renderer missing');
+assert.ok(icons.includes('shopping-bag')&&icons.includes('shield-check'),'Core Lucide icons missing');
+assert.match(css,/body\\.login-page \\.container/,'Premium glass login panel styling missing');
+assert.match(css,/body\\.login-page \\.top-icon\\{display:none/,'Decorative login header icon should be hidden');
+assert.doesNotMatch(login,/\\b(?:2fa|two[- ]factor|otp)\\b/i,'Login must not require 2FA while it is disabled');
 console.log(`ZUNE Account UI checks passed for ${pages.length} pages.`);
