@@ -347,7 +347,8 @@ a {
 }
 </style>
   <link rel="stylesheet" href="auth-modern.css?v=20261130-login-motion-1">
-<link rel="stylesheet" href="zune-premium.css?v=20261204-premium-1">\n</head>
+<link rel="stylesheet" href="zune-premium.css?v=20261204-premium-1">\n<script src="zune-account-service-guard.js?v=20261206-account-guard-v1"></script>
+</head>
 
 <body class="login-page">
 
@@ -634,6 +635,8 @@ async function checkExistingSession() {
       data.session.user.id
     );
 
+    const accountAccess = await window.ZUNE_ACCOUNT_SERVICE_ACCESS(data.session);
+    if (!accountAccess) return;
     showDestinationChoices(profile, data.session.user);
 
   } catch (error) {
@@ -706,6 +709,8 @@ loginForm.addEventListener("submit", async (event) => {
       data.user.id
     );
 
+    const accountAccess = await window.ZUNE_ACCOUNT_SERVICE_ACCESS(data.session);
+    if (!accountAccess) return;
     showDestinationChoices(profile, data.user);
 
   } catch (error) {
