@@ -4,7 +4,7 @@
   const SUPABASE_URL = "https://rpkogiieegqgxqbzwxwo.supabase.co";
   const SUPABASE_KEY = "sb_publishable_2TEqZv-NBM9n5knU46ngqA_wqO3V1uf";
   const STORAGE_KEY = "sb-rpkogiieegqgxqbzwxwo-auth-token";
-  const MODULE_KEY = "accounts";
+  const MODULE_KEY = "accounts"; // Controlled by the ZUNE Admin Danger Zone module flag.
   let lastToken = "";
   let lastResult = null;
 
