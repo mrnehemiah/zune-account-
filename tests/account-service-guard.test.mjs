@@ -15,7 +15,7 @@ test("Account service guard checks the live Accounts flag and fails closed", () 
   assert.match(guard, /MODULE_KEY = "accounts"/);
   assert.match(guard, /zune_system_access_status/);
   assert.match(guard, /!state\[MODULE_KEY\] && !isAdmin/);
-  assert.match(guard, /HUDUMA HAIJATHIBISHWA/);
+  assert.match(guard, /HUDUMA HAIJATHIBITISHWA/);
 });
 
 test("Admin retains access while Accounts service is paused", () => {
