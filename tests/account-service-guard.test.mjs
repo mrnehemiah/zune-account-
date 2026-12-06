@@ -34,3 +34,13 @@ test("Every protected Account page loads the shared service guard", () => {
     assert.match(html, /zune-account-service-guard\.js/, path + " is missing the service guard");
   }
 });
+
+test("Account maintenance check runs before profile lookup on login", () => {
+  const checkIndex = login.indexOf("ZUNE_ACCOUNT_SERVICE_ACCESS(data.session)");
+  const profileIndex = login.indexOf("verifyAccountStatus(", login.indexOf("async function checkExistingSession"));
+  assert.ok(checkIndex >= 0 && profileIndex > checkIndex);
+  const submitStart = login.indexOf('loginForm.addEventListener("submit"');
+  const submitCheck = login.indexOf("ZUNE_ACCOUNT_SERVICE_ACCESS(data.session)", submitStart);
+  const submitProfile = login.indexOf("verifyAccountStatus(", submitStart);
+  assert.ok(submitCheck >= submitStart && submitProfile > submitCheck);
+});

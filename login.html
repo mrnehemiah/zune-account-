@@ -631,12 +631,12 @@ async function checkExistingSession() {
     if (error) throw error;
 
     if (!data.session) return;
+    const accountAccess = await window.ZUNE_ACCOUNT_SERVICE_ACCESS(data.session);
+    if (!accountAccess) return;
+
     const profile = await verifyAccountStatus(
       data.session.user.id
     );
-
-    const accountAccess = await window.ZUNE_ACCOUNT_SERVICE_ACCESS(data.session);
-    if (!accountAccess) return;
     showDestinationChoices(profile, data.session.user);
 
   } catch (error) {
@@ -705,12 +705,12 @@ loginForm.addEventListener("submit", async (event) => {
         "Login session could not be created."
       );
     }
+    const accountAccess = await window.ZUNE_ACCOUNT_SERVICE_ACCESS(data.session);
+    if (!accountAccess) return;
+
     const profile = await verifyAccountStatus(
       data.user.id
     );
-
-    const accountAccess = await window.ZUNE_ACCOUNT_SERVICE_ACCESS(data.session);
-    if (!accountAccess) return;
     showDestinationChoices(profile, data.user);
 
   } catch (error) {
