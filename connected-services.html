@@ -135,7 +135,7 @@ async function callSmartChatLink(action){
 async function refreshSmartChatLink(){
   const button=document.getElementById("smartChatLinkButton"),status=document.getElementById("smartChatLinkStatus"),tag=document.getElementById("smartChatAccess");
   if(!button||!status)return;
-  if(!smartChatToken()){status.textContent="Fungua Smart Chat na uingie kwenye akaunti yako kwanza.";button.textContent="Fungua Smart Chat";button.onclick=()=>window.open("https://mrnehemiah.github.io/smart-chat/","_blank","noopener");return;}
+  if(!smartChatToken()){status.textContent="Fungua Smart Chat na uingie kwenye akaunti yako kwanza.";button.textContent="Fungua Smart Chat";button.onclick=()=>location.assign("https://mrnehemiah.github.io/smart-chat/");return;}
   try{
     const state=await callSmartChatLink("status");
     button.textContent=state.linked?"Tenganisha akaunti":"Unganisha akaunti";
