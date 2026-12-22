@@ -149,6 +149,7 @@ async function refreshSmartChatLink(){
     };
   }catch(error){status.textContent=error.message||"Muunganisho haujapatikana.";button.textContent="Jaribu tena";button.onclick=()=>refreshSmartChatLink();}
 }
+window.addEventListener("pageshow",()=>{if(document.getElementById("smartChatLinkButton"))refreshSmartChatLink();});
 loadServices();
 </script>
 <script src="account-preferences-runtime.js"></script>
