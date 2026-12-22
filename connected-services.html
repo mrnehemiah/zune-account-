@@ -72,6 +72,9 @@ main{max-width:1120px;margin:36px auto;padding:0 22px 58px}
   <article class="service" data-service="marketplace">
     <div class="icon">🛍️</div><div class="info"><span class="access">ALL ACCOUNTS</span><h3>ZUNE Marketplace</h3><p>Nunua, tafuta bidhaa na ufuatilie shughuli zako za marketplace.</p><a class="action" href="https://mrnehemiah.github.io/" target="_blank" rel="noopener">Fungua Marketplace ↗</a></div>
   </article>
+  <article class="service" data-service="smart-chat">
+    <div class="icon">💬</div><div class="info"><span class="access" id="smartChatAccess">SMART CHAT</span><h3>Smart Chat</h3><p>Unganisha akaunti yako ili upokee oda, malipo, delivery, usalama na taarifa nyingine za ZUNE ndani ya Smart Chat.</p><a class="action" href="https://mrnehemiah.github.io/smart-chat/" target="_blank" rel="noopener">Fungua Smart Chat ↗</a><button class="action" id="smartChatLinkButton" type="button">Angalia muunganisho</button><small id="smartChatLinkStatus" role="status">Inakagua muunganisho…</small></div>
+  </article>
   <article class="service" data-service="seller">
     <div class="icon">🏪</div><div class="info"><span class="access restricted" id="sellerAccess">SELLER ACCESS</span><h3>Seller Portal</h3><p>Simamia duka na shughuli za biashara. Seller anahitaji duka lililoundwa na ombi lake kuidhinishwa.</p><a class="action" href="https://mrnehemiah.github.io/zuneacts/" target="_blank" rel="noopener">Fungua Seller Portal ↗</a></div>
   </article>
@@ -107,7 +110,44 @@ async function loadServices(){
   setServiceAccess("admin",admin,admin?"ADMIN ACCESS":"ADMIN ONLY · LOCKED");
   document.getElementById("loading").hidden=true;
   document.getElementById("services").hidden=false;
+  await refreshSmartChatLink();
  }catch(error){document.getElementById("loading").hidden=true;const box=document.getElementById("error");box.style.display="block";box.textContent=error.message||"Imeshindikana kupakia huduma. Tafadhali jaribu tena.";}
+}
+
+const SMART_CHAT_URL="https://sbgppsuvajxvphuuzgbh.supabase.co";
+const SMART_CHAT_KEY="sb_publishable_sO82SzovYFgFIhgXajRkcA_WYdLLgXy";
+const SMART_CHAT_STORAGE="sb-sbgppsuvajxvphuuzgbh-auth-token";
+function smartChatToken(){
+  for(const store of [localStorage,sessionStorage]){
+    try{const raw=store.getItem(SMART_CHAT_STORAGE);if(!raw)continue;const parsed=JSON.parse(raw);if(parsed?.access_token)return parsed.access_token;}catch{}
+  }
+  return "";
+}
+async function callSmartChatLink(action){
+  const {data:{session}}=await supabaseClient.auth.getSession();
+  const token=smartChatToken();
+  if(!session?.access_token||!token)throw new Error("Ingia kwanza kwenye Smart Chat kwenye kivinjari hiki, kisha urudi kuunganisha akaunti.");
+  const response=await fetch(SMART_CHAT_URL+"/functions/v1/zune-account-link",{method:"POST",headers:{"Content-Type":"application/json","apikey":SMART_CHAT_KEY,"Authorization":"Bearer "+token,"x-zune-authorization":"Bearer "+session.access_token},body:JSON.stringify({action})});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.error||"Imeshindikana kuunganisha akaunti.");
+  return result;
+}
+async function refreshSmartChatLink(){
+  const button=document.getElementById("smartChatLinkButton"),status=document.getElementById("smartChatLinkStatus"),tag=document.getElementById("smartChatAccess");
+  if(!button||!status)return;
+  if(!smartChatToken()){status.textContent="Fungua Smart Chat na uingie kwenye akaunti yako kwanza.";button.textContent="Fungua Smart Chat";button.onclick=()=>window.open("https://mrnehemiah.github.io/smart-chat/","_blank","noopener");return;}
+  try{
+    const state=await callSmartChatLink("status");
+    button.textContent=state.linked?"Tenganisha akaunti":"Unganisha akaunti";
+    status.textContent=state.linked?"Akaunti zimeunganishwa.":"Akaunti bado hazijaunganishwa.";
+    if(tag)tag.textContent=state.linked?"LINKED":"NOT LINKED";
+    button.onclick=async()=>{
+      button.disabled=true;status.textContent="Inachakata…";
+      try{const next=await callSmartChatLink(state.linked?"unlink":"link");status.textContent=next.linked?"Akaunti zimeunganishwa.":"Muunganisho umeondolewa.";button.textContent=next.linked?"Tenganisha akaunti":"Unganisha akaunti";if(tag)tag.textContent=next.linked?"LINKED":"NOT LINKED";button.onclick=()=>refreshSmartChatLink();}
+      catch(error){status.textContent=error.message||"Imeshindikana."; }
+      finally{button.disabled=false;}
+    };
+  }catch(error){status.textContent=error.message||"Muunganisho haujapatikana.";button.textContent="Jaribu tena";button.onclick=()=>refreshSmartChatLink();}
 }
 loadServices();
 </script>
