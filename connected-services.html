@@ -143,7 +143,7 @@ async function refreshSmartChatLink(){
     if(tag)tag.textContent=state.linked?"LINKED":"NOT LINKED";
     button.onclick=async()=>{
       button.disabled=true;status.textContent="Inachakata…";
-      try{const next=await callSmartChatLink(state.linked?"unlink":"link");status.textContent=next.linked?"Akaunti zimeunganishwa.":"Muunganisho umeondolewa.";button.textContent=next.linked?"Tenganisha akaunti":"Unganisha akaunti";if(tag)tag.textContent=next.linked?"LINKED":"NOT LINKED";button.onclick=()=>refreshSmartChatLink();}
+      try{const next=await callSmartChatLink(state.linked?"unlink":"link");status.textContent=next.linked?"Akaunti zimeunganishwa.":"Muunganisho umeondolewa.";button.textContent=next.linked?"Tenganisha akaunti":"Unganisha akaunti";if(tag)tag.textContent=next.linked?"LINKED":"NOT LINKED";await refreshSmartChatLink();}
       catch(error){status.textContent=error.message||"Imeshindikana."; }
       finally{button.disabled=false;}
     };
